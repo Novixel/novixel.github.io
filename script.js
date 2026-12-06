@@ -493,6 +493,10 @@ function initAjaxContactForm() {
 
             form.hidden = true;
             if (statusMessage) statusMessage.hidden = true;
+            // Buttons that scroll to the form would do nothing once it's hidden.
+            document.querySelectorAll('[data-focus-target="#contactForm"]').forEach(function(button) {
+                button.hidden = true;
+            });
             if (successMessage) {
                 successMessage.hidden = false;
                 successMessage.focus();
