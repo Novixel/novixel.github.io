@@ -1,210 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MX4LBRM');</script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Turbo - AI Performance Layer | Novixel Labs</title>
-    <meta name="description" content="Make your AI assistant 50-100x faster and 60-90% cheaper. Zero-LLM execution for routine commands.">
+    <meta name="description" content="Turbo is a Novixel Labs experiment in reducing repeated AI work through careful caching, routing, and graceful fallback.">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://novixel.ca/turbo/">
-
-    <meta property="og:type" content="product">
-    <meta property="og:url" content="https://novixel.ca/turbo/">
-    <meta property="og:title" content="Turbo - AI Performance Layer | Novixel Labs">
-    <meta property="og:description" content="50-100x faster AI responses. 60-90% cheaper tokens.">
-    <meta property="og:image" content="https://novixel.ca/og-image.png">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <title>Turbo - AI Workflow Experiment | Novixel Labs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../style.css?v=15">
     <link rel="icon" href="../FavIcon.ico">
 </head>
-
 <body class="dark-mode">
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX4LBRM"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-<div class="container">
-    <header class="header">
-        <a href="/" class="logoBtn" aria-label="Home">
-            <img class="mainlogo" src="../Novixel-icon-Trans1.png" alt="Novixel logo">
-        </a>
-
-        <div class="headline">
-            <h1>Novixel Labs</h1>
-            <p class="subhead">
-                Automation Engineering &amp; AI Systems
-                <span class="location">Dawson Creek, BC</span>
-            </p>
-        </div>
-    </header>
-
-    <hr class="separator">
-
-    <nav class="tab" role="tablist">
-        <a class="tablinks" href="/">Home</a>
-        <a class="tablinks" href="/?tab=About">About</a>
-        <a class="tablinks" href="/?tab=Services">Services</a>
-        <a class="tablinks" href="/?tab=Products">Products</a>
-        <a class="tablinks" href="/?tab=Contact">Contact</a>
-    </nav>
-
-    <!-- Hero -->
-    <div class="heroCard">
-        <span class="pill" style="margin-bottom: 12px;">AI PERFORMANCE LAYER</span>
-        <h2><i class="fas fa-bolt"></i> Turbo</h2>
-        <p class="muted" style="font-size: 18px;">Make your AI assistant 50-100x faster and 60-90% cheaper.</p>
-        
-        <div class="pillRow" style="margin: 20px 0;">
-            <span class="pill">58,000x faster</span>
-            <span class="pill">64% recognition</span>
-            <span class="pill">$5,226/year saved</span>
-        </div>
-
-        <div class="ctaRow" style="margin-top: 20px;">
-            <a class="btn primary" href="https://buy.stripe.com/bJe4gy9ya4D4glf7kigUM0k">Get Turbo - $49 CAD</a>
-            <a class="btn ghost" href="#how-it-works">How It Works</a>
-        </div>
-    </div>
-
-    <!-- Problem/Solution -->
-    <div class="card">
-        <h2>The Problem</h2>
-        <p class="muted">AI assistants are powerful but expensive and slow for routine tasks.</p>
-
-        <div class="grid2" style="margin-top: 20px;">
-            <div class="miniCard">
-                <h3><i class="fas fa-clock"></i> Latency</h3>
-                <p class="muted">Every request waits 2-10 seconds for LLM response. Simple commands shouldn't need complex reasoning.</p>
+    <div class="container">
+        <header class="header">
+            <a href="/" class="logoBtn" aria-label="Novixel Labs home">
+                <img class="mainlogo" src="../Novixel-icon-Trans1.png" alt="Novixel Labs logo" width="64" height="64">
+            </a>
+            <div class="headline">
+                <h1>Novixel Labs</h1>
+                <p class="subhead">Remote Starters, Vehicle Electronics &amp; Custom Software <span class="location">Dawson Creek, BC</span></p>
             </div>
-            <div class="miniCard">
-                <h3><i class="fas fa-dollar-sign"></i> Token Costs</h3>
-                <p class="muted">Routine requests burn tokens unnecessarily. "Check the weather" doesn't need GPT-4.</p>
-            </div>
-        </div>
-    </div>
+            <button class="iconBtn fas fa-sun" type="button" data-theme-toggle aria-label="Toggle color mode"></button>
+        </header>
 
-    <!-- How It Works -->
-    <div class="card" id="how-it-works">
-        <h2>How Turbo Works</h2>
-        <p class="muted">Zero-LLM execution for recognized patterns. Your AI assistant learns what works.</p>
-
-        <div class="serviceGrid">
-            <article class="serviceCard">
-                <h3><i class="fas fa-fingerprint"></i> Pattern Recognition</h3>
-                <p>Turbo learns your common requests and maps them to direct actions. No LLM needed for routine commands.</p>
-            </article>
-            <article class="serviceCard">
-                <h3><i class="fas fa-brain"></i> Auto-Learning</h3>
-                <p>Watch how your LLM handles requests, then learn to handle them directly. Continuously improves.</p>
-            </article>
-            <article class="serviceCard">
-                <h3><i class="fas fa-bolt"></i> Instant Execution</h3>
-                <p>Recognized patterns execute in milliseconds instead of seconds. Same result, 50,000x faster.</p>
-            </article>
-            <article class="serviceCard">
-                <h3><i class="fas fa-shield-alt"></i> Graceful Fallback</h3>
-                <p>Unknown or complex requests pass through to your LLM normally. You never lose capability.</p>
-            </article>
-        </div>
-    </div>
-
-    <!-- Stats -->
-    <div class="card">
-        <h2>By the Numbers</h2>
-        <p class="muted">Real performance data from production deployments.</p>
-
-        <div class="grid2" style="margin-top: 20px;">
-            <div class="miniCard" style="text-align: center; padding: 24px;">
-                <p style="font-size: 48px; font-weight: bold; color: var(--accent);">58,000x</p>
-                <p class="muted">Faster response time for recognized patterns</p>
-            </div>
-            <div class="miniCard" style="text-align: center; padding: 24px;">
-                <p style="font-size: 48px; font-weight: bold; color: var(--accent);">64%</p>
-                <p class="muted">Average recognition rate after learning</p>
-            </div>
-            <div class="miniCard" style="text-align: center; padding: 24px;">
-                <p style="font-size: 48px; font-weight: bold; color: var(--accent);">$5,226</p>
-                <p class="muted">Estimated annual savings per user</p>
-            </div>
-            <div class="miniCard" style="text-align: center; padding: 24px;">
-                <p style="font-size: 48px; font-weight: bold; color: var(--accent);">67+</p>
-                <p class="muted">Built-in signal actions (time, weather, system info...)</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pricing -->
-    <div class="card">
-        <h2>Get Turbo</h2>
-        <p class="muted">One-time purchase. Lifetime updates. No subscriptions.</p>
-
-        <div style="max-width: 400px; margin: 24px auto 0; text-align: center;">
-            <div class="miniCard" style="padding: 32px; border-color: var(--accent);">
-                <h3>Turbo License</h3>
-                <p style="font-size: 48px; margin: 16px 0;"><strong>$49</strong> <span class="muted" style="font-size: 16px;">CAD</span></p>
-                <ul class="bullets" style="text-align: left; margin: 20px 0;">
-                    <li>Full Turbo package</li>
-                    <li>67+ built-in actions</li>
-                    <li>Auto-learning system</li>
-                    <li>OpenClaw integration</li>
-                    <li>Lifetime updates</li>
-                </ul>
-                <a class="btn primary" href="https://buy.stripe.com/bJe4gy9ya4D4glf7kigUM0k" style="width: 100%; padding: 16px;">
-                    Buy Turbo →
-                </a>
-                <p class="muted" style="font-size: 12px; margin-top: 12px;">Secure checkout via Stripe</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Back Link -->
-    <div style="text-align: center; margin-top: 24px;">
-        <a href="/?tab=Products" class="muted" style="font-size: 14px;"><i class="fas fa-arrow-left"></i> Back to Products</a>
-    </div>
-
-    <footer class="footer" style="margin-top: 32px;">
         <hr class="separator">
-        <div class="footerLinks">
-            <a href="/?tab=Services">Services</a>
-            <a href="/?tab=Projects">Projects</a>
-            <a href="/?tab=Products">Products</a>
-            <a href="https://novalite.app" target="_blank" rel="noopener">NovaLite</a>
-            <a href="/?tab=Contact">Contact</a>
-        </div>
-        <p class="tiny muted">&copy; 2026 Novixel Labs. All rights reserved.</p>
-    </footer>
-</div>
 
-<script>
-function toggleDarkMode(event) {
-    document.body.classList.toggle('dark-mode');
-    const btn = event.currentTarget;
-    btn.classList.toggle('fa-moon');
-    btn.classList.toggle('fa-sun');
-    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
-}
-if (localStorage.getItem('darkMode') === 'false') {
-    document.body.classList.remove('dark-mode');
-    document.querySelector('.iconBtn').classList.remove('fa-sun');
-    document.querySelector('.iconBtn').classList.add('fa-moon');
-}
-</script>
+        <nav class="tab" aria-label="Primary navigation">
+            <a class="tablinks" href="/">Home</a>
+            <a class="tablinks" href="/?tab=RemoteStarts">Remote Starts</a>
+            <a class="tablinks" href="/?tab=Accessories">Accessories</a>
+            <a class="tablinks active" href="/?tab=Software" aria-current="page">Software</a>
+            <a class="tablinks" href="/?tab=About">About</a>
+            <a class="tablinks" href="/?tab=Contact">Contact</a>
+        </nav>
+
+        <main class="panelStack">
+            <section class="heroCard heroIntro">
+                <span class="status lab">Experimental Lab</span>
+                <h2 class="heroTitle">Turbo</h2>
+                <p class="lead">An engineering experiment in recognizing repeated AI requests, reusing verified work safely, and falling back to the original model path when a shortcut is not appropriate.</p>
+                <div class="ctaRow">
+                    <a class="btn primary" href="/?tab=Contact&amp;intent=ai-system">Discuss an AI Workflow</a>
+                    <a class="btn ghost" href="/?tab=Software">View Project Work</a>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="sectionHeading">
+                    <p class="eyebrow">ENGINEERING QUESTIONS</p>
+                    <h2>Speed only matters when the result remains trustworthy.</h2>
+                    <p>Turbo is framed as research, not a production performance guarantee. The work explores where caching and routing can reduce repeated effort without silently returning an unsuitable result.</p>
+                </div>
+                <div class="serviceGrid">
+                    <article class="serviceCard">
+                        <h3><i class="fas fa-fingerprint" aria-hidden="true"></i> Request Matching</h3>
+                        <p>Identify when two requests are similar enough to consider reusing prior work.</p>
+                    </article>
+                    <article class="serviceCard">
+                        <h3><i class="fas fa-database" aria-hidden="true"></i> Verified Reuse</h3>
+                        <p>Associate stored results with the inputs, model context, and constraints that produced them.</p>
+                    </article>
+                    <article class="serviceCard">
+                        <h3><i class="fas fa-route" aria-hidden="true"></i> Routing</h3>
+                        <p>Choose the normal model path when confidence or context is insufficient.</p>
+                    </article>
+                    <article class="serviceCard">
+                        <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Failure Handling</h3>
+                        <p>Make fallback behavior visible and test it instead of treating cache hits as automatically correct.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="card offerCard">
+                <div class="offerCopy">
+                    <p class="eyebrow">CURRENT STATUS</p>
+                    <h2>Research and case-study material.</h2>
+                    <p>Turbo is not currently sold or offered with fixed performance claims. It remains relevant to custom AI systems where latency, cost, repeatability, and observability need to be designed together.</p>
+                </div>
+                <div class="offerAction">
+                    <strong>AI workflow running slowly or inconsistently?</strong>
+                    <p>Share the current process, model calls, and constraints.</p>
+                    <a class="btn primary" href="/?tab=Contact&amp;intent=ai-system">Tell Us About It</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <hr class="separator">
+            <div class="footerLinks">
+                <a href="/?tab=RemoteStarts">Remote Starts</a>
+                <a href="/?tab=Software">Software</a>
+                <a href="/?tab=Contact">Contact</a>
+                <a href="/privacy.html">Privacy</a>
+            </div>
+            <p class="tiny muted">&copy; 2026 Novixel Labs. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="../script.js?v=6"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-

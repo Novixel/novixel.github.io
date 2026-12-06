@@ -32,7 +32,10 @@
 
 /* Global Reset & Base */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+}
 
 body {
     margin: 0;
@@ -204,7 +207,7 @@ body.dark-mode .separator {
     margin: 6px 0 18px;
     border: none;
     position: sticky;
-    top: 0;
+    top: env(safe-area-inset-top, 0);
     z-index: 100;
     background: var(--bg);
     border-bottom: 1px solid rgba(0, 95, 42, .08);
@@ -263,7 +266,7 @@ body.dark-mode .tablinks.active {
 
 /* Tab Content */
 .tabcontent {
-    display: none;
+    display: block;
     animation: fade .12s ease;
 }
 
@@ -1538,6 +1541,62 @@ body.dark-mode .filters .pill.active {
     max-width: none;
 }
 
+.contactActions {
+    margin: 20px 0 24px;
+}
+
+.consent-group {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.consent-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+}
+
+.consent-group label {
+    margin: 0;
+}
+
+.turnstileWrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.cf-turnstile {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.successPanel {
+    margin-top: 20px;
+    text-align: left;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.tabcontent,
+#contactForm,
+.card[id],
+.heroCard[id] {
+    scroll-margin-top: 7rem;
+}
+
 .formStatus {
     margin: 0 0 16px;
     padding: 12px 14px;
@@ -1741,5 +1800,195 @@ body.dark-mode .location {
     .tabcontent h2,
     .tabcontent h3 {
         overflow-wrap: anywhere;
+    }
+
+    .cf-turnstile {
+        min-width: 0;
+    }
+}
+
+/* ===========================================
+   Local Installs Layout (2026-12)
+   =========================================== */
+.heroSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr);
+    gap: 28px;
+    align-items: center;
+}
+
+.heroFigure {
+    margin: 0;
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
+}
+
+.heroFigure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid rgba(0, 95, 42, .18);
+    box-shadow: var(--shadow);
+}
+
+body.dark-mode .heroFigure img {
+    border-color: rgba(57, 255, 136, .18);
+    box-shadow: 0 0 28px rgba(57, 255, 136, .08), var(--shadow-dark);
+}
+
+.priceTag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin: 0 0 6px;
+}
+
+.priceValue {
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -.02em;
+}
+
+body.dark-mode .priceValue {
+    text-shadow: 0 0 18px rgba(57, 255, 136, .25);
+}
+
+.priceLabel {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+body.dark-mode .priceLabel {
+    color: #e2e8f0;
+}
+
+.finePrint {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.faqList {
+    display: grid;
+    gap: 10px;
+}
+
+.faqList details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--panel2);
+    padding: 0 16px;
+}
+
+body.dark-mode .faqList details {
+    border-color: rgba(255, 255, 255, .06);
+    background: rgba(0, 0, 0, .35);
+}
+
+.faqList summary {
+    cursor: pointer;
+    padding: 14px 0;
+    font-weight: 600;
+    color: var(--text);
+}
+
+body.dark-mode .faqList summary {
+    color: #e2e8f0;
+}
+
+.faqList details[open] summary {
+    color: var(--accent);
+}
+
+.faqList details p {
+    margin: 0 0 14px;
+}
+
+.formFieldset {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    margin: 4px 0 0;
+    padding: 14px 16px 16px;
+    border: 1px solid rgba(0, 95, 42, .18);
+    border-radius: var(--radius);
+}
+
+body.dark-mode .formFieldset {
+    border-color: rgba(57, 255, 136, .14);
+}
+
+.formFieldset legend {
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.fieldRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fieldGroup {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.optional {
+    font-weight: 400;
+    opacity: .85;
+}
+
+.contactPhone {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+@media (max-width: 860px) {
+    .heroSplit {
+        grid-template-columns: 1fr;
+    }
+
+    .heroFigure {
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 500px) {
+    .fieldRow {
+        grid-template-columns: 1fr;
+    }
+
+    .tablinks {
+        padding: 9px 6px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
