@@ -1,117 +1,46 @@
-# Novixel Labs Website - AI Coding Instructions
+# Novixel Labs Website — AI Coding Instructions
+
+## Read First
+
+Start at `Docs/agent/README.md` and follow its required reading order. Inspect current project evidence before relying on this summary.
+
+## Public Repository Warning
+
+This repository is public and published by GitHub Pages. Never commit secrets, tokens, customer submissions, lead counts, internal service URLs, local file paths, payment link URLs, or private business plans.
 
 ## Project Overview
 
-This is the static GitHub Pages site for **Novixel Labs**, an automation engineering and AI systems business. The site is built with vanilla HTML, CSS, and JavaScript. There is no build step.
+This is the static GitHub Pages site for **Novixel Labs** in Dawson Creek, BC. Since 2026-12-06 it leads with **Novixel Auto Accessories**: remote starter installs first, then vehicle accessories. Custom software is a secondary offer. It uses vanilla HTML, CSS, and JavaScript with no build step.
 
-Primary positioning:
+Public copy must not imply a staff size or disclose founder, family, revenue, customer-count, or other private details. Don't claim insurance, certifications, warranties, install times, or experience unless the owner confirms them. Don't advertise oilfield, fleet communications, two-way radio, rig phone, or cell booster services.
 
-- Automation Engineering & AI Systems
-- Workflow automation, AI workflow systems, custom software, dashboards, API integrations, and premium technical support
-- Company voice uses "we"
-- First buyer focus is remote AI/SaaS and automation clients; local technical support is kept as a premium specialty
+## Offer and Conversion
 
-## Current Public Structure
+- Primary CTA: **Get a Remote Start Quote**, opening the quote form. Main alternative: call or text `(250) 219-4276`.
+- Remote start: starting at $700 installed; gas and diesel; automatics only; up to 3,000 ft range with the "varies by vehicle and surroundings" disclaimer; compatibility and final price confirmed before booking.
+- $300 deposit to book, applied to the total, by Interac e-Transfer, one reschedule with 48 hours' notice, non-refundable on cancellation or no-show, refunded if Novixel can't complete the install.
+- Service area: Dawson Creek, Fort St. John, Chetwynd, and surrounding areas, on evenings and weekends.
+- Public email: `Novixel@novixel.ca`.
+- No Stripe links, storefront, paid downloads, GTM, analytics, or newsletter collection. NovaLite is offline: don't link `try.novalite.app` until it's verified live.
 
-The main site keeps a tabbed layout in `index.html`:
+## Structure
 
-- Home
-- Services
-- Projects
-- Products
-- About
-- Contact
+`index.html` tabs: Home, RemoteStarts, Accessories, Software, About, Contact. `Services`, `Projects`, and `Products` are aliases in `script.js` for older links.
 
-Legacy route files such as `about.html`, `products.html`, and `Novixel.html` should remain lightweight redirects into the tabbed homepage.
+Active supporting pages: `computer-solutions.html`, `atomic/`, `locallarry/`, `turbo/`, `products/ai-starter-kit.html`, `products/youtube-curator.html`, `privacy.html`. Retired URLs stay as noindexed redirect pages. Keep the verification file `9nq6lcsfatmhwo88nljxyzex811oci.html`. Don't recreate `archive/`, `products/PRODUCT_TEMPLATE.html`, or `products/products-data.js`.
 
-Important active pages:
+## Contact Contract
 
-- `index.html`: primary tabbed site
-- `style.css`: shared site styling
-- `script.js`: tab handling, theme handling, forms, and product filters
-- `computer-solutions.html`: premium local technical support page
-- `locallarry/index.html`: LocalLarry product page
-- `atomic/index.html`: Atomic Diff product page
-- `products/ai-starter-kit.html`: AI Starter Kit product page
-- `checkout-success/index.html`: product checkout/download handoff
-- `products/products-data.js`: product metadata used by product/checkout flows
+The form posts JSON to same-origin `/api/send-email` with exactly: `name`, `company`, `email`, `phone`, `help_category`, `workflow_description`, `budget_range`, `preferred_contact_method`, `consent` (boolean), `cf-turnstile-response`.
 
-## Brand And Copy Rules
+`help_category` and `?intent=` values: `free-workflow-call`, `workflow-audit`, `ai-system`, `custom-software`, `api-integration`, `tech-support`, `product-question`, `other`. These are a contract with the Worker; relabel in the UI rather than changing values. Vehicle details go into `workflow_description` via `buildIntakePayload`.
 
-Use **Novixel Labs** for public identity.
+Preserve bounded fields, consent, Turnstile action `contact-intake`, generic user-facing errors, and phone/email fallbacks. Never show upstream bodies, tokens, or internal URLs in the browser.
 
-Preferred hero message:
+## Interaction and Accessibility
 
-> Build Smarter Systems. Automate Repetitive Work.
+The homepage navigation is an ARIA tab interface: roving `tabindex`, Left/Right/Home/End, synchronized `aria-selected` and panels, URL state, and intentional focus when a CTA opens a panel. Supporting pages use `<nav>` links with `aria-current`. Keep visible `:focus-visible` styles, reduced-motion handling, zoom/reflow, responsive Turnstile, and announced form status.
 
-Preferred short description:
+## Validation
 
-> Novixel Labs designs custom automation, AI workflow systems, dashboards, and internal tools that help businesses save time, reduce errors, and operate more efficiently.
-
-Service language should prioritize:
-
-- Workflow Automation
-- AI Systems
-- Custom Software
-- API Integrations
-- Operational Dashboards
-- Premium Technical Support
-
-Avoid making "trading" a primary service. NovaLite belongs under Projects/Products as proof of SaaS and automation capability.
-
-## Audit Offer
-
-Use this three-step model:
-
-- **Free Workflow Call**: a quick intro call to understand the problem and see if there is a real automation opportunity.
-- **Paid Workflow Audit**: a deeper review where we map the process, identify automation opportunities, and deliver a written roadmap.
-- **Build Phase**: only after the audit, quote the actual software or automation work.
-
-Preferred site wording:
-
-> Start with a free workflow call. If there is a strong fit, we can move into a paid workflow audit that maps the process, identifies automation opportunities, and creates a practical build plan.
-
-## Proof Projects
-
-Strong proof pieces to feature:
-
-- GlassTracker: real operational workflow software for a glass shop; better tracking, time savings, faster quote preparation
-- NovaLite: live SaaS for customizable Coinbase API trading bots; security is a priority
-- LocalLarry: available local-first AI product
-- Command Center: internal operations dashboard; describe generically unless screenshots are intentionally blurred
-- Back Seat Gamer: accessibility origin, then ML/RL/AI agent experiment
-- AI Memory Platform / Internal Agent Infrastructure: do not publish the name Karl
-
-## Development Workflow
-
-Use direct browser testing or a local static server. There is no package install or bundler required.
-
-Suggested checks after edits:
-
-```powershell
-git diff --check
-node --check script.js
-node --check products/products-data.js
-```
-
-For link checks, focus on active public pages first. Archived product pages may intentionally retain older wording until they are either refreshed or retired.
-
-## File Cleanup Guidance
-
-The repo has older experiments and product pages. Be conservative with anything tied to Stripe or downloads.
-
-Safe cleanup patterns:
-
-- Move outdated planning docs and unused root assets into `archive/`.
-- Keep the verification file `9nq6lcsfatmhwo88nljxyzex811oci.html`.
-- Keep `CNAME`, icons, current logos, and active product assets.
-- Replace stale public pages with redirect stubs when the content conflicts with the current brand.
-- Do not delete or redirect product/payment pages unless the product flow has been checked.
-
-## Common Pitfalls
-
-- Do not reintroduce the old "Divisions" navigation.
-- Do not link to `try.novalite.app`; use `https://novalite.app` unless there is a specific reason.
-- Do not make old AI companion or trading pages primary nav destinations.
-- Do not expose internal Command Center details as a live public page.
-- Do not present rough prototypes as polished client products; use status labels like Available, Prototype, Internal R&D, Coming Soon, or Archive.
+Run `npm run check` after public-file changes. It doesn't prove Cloudflare, NovCRM (Railway), Google Sheets or Apps Script, or Stripe state; see `Docs/OPERATIONS.md`.

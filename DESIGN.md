@@ -9,15 +9,21 @@ Primary source of truth: `style.css`
 
 **Name:** Novixel Labs
 
-**Positioning:** Automation Engineering & AI Systems
+**Positioning:** Novixel Auto Accessories: remote starters and vehicle electronics in the Peace Region, with custom software as a secondary offer
 
-**Message:** Build smarter systems. Automate repetitive work.
+**Message:** Warm up before you head out. 2-way remote starts from $700 installed.
+
+**Business context:** Founder-led and operator-informed, without implying staff size or publishing private biography.
+
+**Primary action:** Get a Remote Start Quote. Calling or texting (250) 219-4276 is the main alternative.
 
 The design should feel technical, capable, focused, and practical. It can carry a dark terminal-inspired lab feeling, but it should still be readable, organized, and business-ready.
 
 ## Design Principles
 
-- Lead with systems, automation, AI, dashboards, APIs, and operational software.
+- Lead with the remote start offer, its price, and the service area; software is secondary.
+- Keep the remote start quote primary; accessories, software, and free resources support that path.
+- Use only verified proof and avoid unsupported outcome, performance, purchase, or team-size claims.
 - Prefer clean utility over decorative marketing gloss.
 - Use dark mode as the signature look.
 - Keep light mode calm, gray, and high contrast.
@@ -155,7 +161,7 @@ Header structure:
 Use the location badge for short context only.
 
 ```html
-<span class="location">Remote-first | Dawson Creek, BC</span>
+<span class="location">Dawson Creek &middot; Fort St. John &middot; Chetwynd</span>
 ```
 
 Light badge border: `rgba(0, 95, 42, .32)`
@@ -188,6 +194,8 @@ Active dark mode:
 - Background: `rgba(57, 255, 136, 0.1)`
 - Border: `rgba(57, 255, 136, 0.45)`
 - Text: `--text-dark`
+
+The homepage tabs are a complete ARIA tab interface. Keep one tab at `tabindex="0"`, move between tabs with Left/Right/Home/End, synchronize `aria-selected` and the visible panel, and move focus intentionally when a CTA opens another panel. Supporting-page links are ordinary navigation and must not use tab roles.
 
 ### Cards
 
@@ -335,7 +343,7 @@ Use `.status` for operational state labels.
 | Class | Meaning | Light color | Dark color |
 | --- | --- | --- | --- |
 | `.status.active` | Active workflow system | `#007a35` | `#00ff66` |
-| `.status.available` | Available product | `#007a35` | `#00ff66` |
+| `.status.available` | Available resource or supported offering | `#007a35` | `#00ff66` |
 | `.status.live` | Live SaaS or remote status | `#007a78` | `#2dd4bf` |
 | `.status.remote` | Remote-first status | `#007a78` | `#2dd4bf` |
 | `.status.premium` | Selective local or premium | `#8a5a00` | `#fbbf24` |
@@ -424,6 +432,8 @@ Dark focus ring:
 box-shadow: 0 0 0 3px rgba(57,255,136,.08);
 ```
 
+Form status must be announced and focusable after submission. Keep the Turnstile container within the available width, preserve a useful email/calendar fallback without JavaScript, and never expose raw upstream errors or submitted personal data.
+
 ## Responsive Rules
 
 At `860px` and below:
@@ -464,37 +474,33 @@ Targets:
 
 Preferred phrases:
 
-- Automation Engineering & AI Systems
-- Build smarter systems
-- Automate repetitive work
-- Workflow automation
-- AI systems
-- Custom software
-- API integrations
-- Operational dashboards
-- Remote-first
-- Workflow Automation Audit
-- Free workflow call
-- Paid workflow audit
+- Novixel Auto Accessories
+- Warm up before you head out
+- Starting at $700 installed (always with: range varies; compatibility and final price confirmed before booking)
+- 2-way remote start, gas + diesel, automatics only
+- Evenings & weekends
+- Dawson Creek, Fort St. John, Chetwynd & surrounding areas
+- Get a Remote Start Quote
+- Custom software for local businesses (secondary)
 
-Avoid making older product/category framing lead the main site. The active brand direction is Novixel Labs as an automation and AI systems studio.
+Since 2026-12-06 the brand direction is local consumer vehicle installs first, custom software second. The $700 starting price is the only published price. Do not claim insurance, certifications, warranties, install durations, guaranteed results, customer counts, or team size unless the owner confirms them. Do not advertise oilfield, fleet communications, radio, or cell booster services.
 
 ## Common Page Pattern
 
 ```html
 <div class="panelStack">
     <div class="heroCard heroIntro">
-        <p class="eyebrow">AUTOMATION ENGINEERING &amp; AI SYSTEMS</p>
-        <h2 class="heroTitle">Build Smarter Systems.</h2>
+        <p class="eyebrow">NOVIXEL AUTO ACCESSORIES</p>
+        <h2 class="heroTitle">Warm Up Before You Head Out.</h2>
         <p class="lead">Short positioning copy goes here.</p>
         <div class="pillRow">
-            <span class="pill">Workflow Automation</span>
-            <span class="pill">AI Systems</span>
-            <span class="pill">API Integrations</span>
+            <span class="pill">2-Way Remote</span>
+            <span class="pill">Gas + Diesel</span>
+            <span class="pill">Evenings &amp; Weekends</span>
         </div>
         <div class="ctaRow">
-            <a class="btn primary" href="/?tab=Contact">Start the Conversation</a>
-            <a class="btn ghost" href="/?tab=Projects">View Real Systems</a>
+            <a class="btn primary" href="/?tab=Contact&amp;intent=tech-support">Get a Remote Start Quote</a>
+            <a class="btn ghost" href="tel:+12502194276">Call (250) 219-4276</a>
         </div>
     </div>
 
@@ -522,3 +528,8 @@ Avoid making older product/category framing lead the main site. The active brand
 - Keep cards, buttons, inputs, and badges on the existing `12px` radius unless there is a strong reason to change it.
 - Use Font Awesome icons already included by the site when adding icon labels.
 - Avoid adding new color values unless they become reusable tokens.
+- Keep a visible `:focus-visible` treatment and preserve logical focus order.
+- Disable nonessential transitions and smooth scrolling under `prefers-reduced-motion: reduce`.
+- Add intrinsic dimensions to images and lazy-load only below-the-fold media.
+- Keep generic footers focused on Remote Starts, Accessories, Software, Contact, and Privacy. NovaLite is offline: mention it only as project proof, with no link, until its lander is verified live.
+- Do not add commerce widgets or analytics scripts as visual dependencies.
