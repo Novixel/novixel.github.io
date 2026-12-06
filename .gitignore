@@ -2,3 +2,6 @@
 command-center.html
 COMMAND_CENTER_SUMMARY.md
 archive/local-private/
+
+# Local tooling; this site has no npm dependencies.
+node_modules/

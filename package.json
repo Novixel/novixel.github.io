@@ -1,1 +1,12 @@
-{}
+{
+  "name": "novixel-labs-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static public website for Novixel Labs",
+  "type": "module",
+  "scripts": {
+    "check": "npm run check:js && npm run check:site",
+    "check:js": "node --check script.js",
+    "check:site": "node scripts/validate-site.mjs"
+  }
+}

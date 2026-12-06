@@ -1,0 +1,12 @@
+# GitHub Pages (Jekyll) build settings.
+# Keep internal documentation and tooling out of the published site.
+# Listing `exclude` replaces Jekyll's default list, so node_modules is repeated here.
+exclude:
+  - Docs/
+  - scripts/
+  - node_modules/
+  - README.md
+  - DESIGN.md
+  - AGENTS.md
+  - package.json
+  - package-lock.json
