@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Files that scripts/validate-site.mjs checks byte for byte must keep LF endings on every OS.
+AGENTS.md text eol=lf
+Docs/agent/*.md text eol=lf
