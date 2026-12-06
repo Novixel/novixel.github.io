@@ -9,7 +9,7 @@ Primary source of truth: `style.css`
 
 **Name:** Novixel Labs
 
-**Positioning:** Novixel Auto Accessories: remote starters and vehicle electronics in the Peace Region, with custom software as a secondary offer
+**Positioning:** Novixel Labs Auto Division: remote starters and vehicle electronics in the Peace Region, with custom software as a secondary offer
 
 **Message:** Warm up before you head out. 2-way remote starts from $700 installed.
 
@@ -474,7 +474,7 @@ Targets:
 
 Preferred phrases:
 
-- Novixel Auto Accessories
+- Novixel Labs Auto Division (business name stays Novixel Labs)
 - Warm up before you head out
 - Starting at $700 installed (always with: range varies; compatibility and final price confirmed before booking)
 - 2-way remote start, gas + diesel, automatics only
@@ -490,7 +490,7 @@ Since 2026-12-06 the brand direction is local consumer vehicle installs first, c
 ```html
 <div class="panelStack">
     <div class="heroCard heroIntro">
-        <p class="eyebrow">NOVIXEL AUTO ACCESSORIES</p>
+        <p class="eyebrow">AUTO DIVISION</p>
         <h2 class="heroTitle">Warm Up Before You Head Out.</h2>
         <p class="lead">Short positioning copy goes here.</p>
         <div class="pillRow">

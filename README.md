@@ -2,7 +2,7 @@
 
 Source for [novixel.ca](https://novixel.ca), the public website for Novixel Labs, a founder-run business in Dawson Creek, BC.
 
-The site leads with **Novixel Auto Accessories**: remote starter and vehicle accessory installs around Dawson Creek, Fort St. John, and Chetwynd. Custom software is a quieter secondary offer.
+The site leads with the **Auto Division** (Novixel Labs Auto Division): remote starter and vehicle accessory installs around Dawson Creek, Fort St. John, and Chetwynd. Custom software is a quieter secondary offer.
 
 > This repository is public, and GitHub Pages publishes it. Never commit secrets, customer data, private business numbers, or internal URLs. Business plans and private notes belong outside this repository.
 

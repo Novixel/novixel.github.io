@@ -2,7 +2,9 @@
 
 ## Purpose
 
-`novixel.ca` is the public website for Novixel Labs, a founder-run business based in Dawson Creek, BC. Since the 2026-12-06 direction change it leads with local consumer vehicle work under the tagline **Novixel Auto Accessories** — remote starter installs first, then other vehicle accessories — and keeps custom software as a quieter secondary offer. Its job is to help a local customer understand the offer and price, and request a quote with minimal friction.
+`novixel.ca` is the public website for **Novixel Labs**, a founder-run business based in Dawson Creek, BC. Since the 2026-12-06 direction change it leads with its **Auto Division** ("Novixel Labs Auto Division"): remote starter installs first, then other vehicle accessories. Custom software remains a quieter secondary offer on the Software tab and project pages. Its job is to help a local customer understand the offer and price, and request a quote with minimal friction.
+
+Name consistency: the business name cannot change, so the site, structured data, and the single Google Business Profile all use exactly "Novixel Labs" with phone (250) 219-4276. "Auto Division" is a descriptor on the site and social profiles, never part of the Google Business Profile name. Never create separate Google profiles per division (computer, automotive, software).
 
 The website must describe what Novixel Labs can support honestly. Personal biography, family information, staffing implications, revenue, customer counts, and unsupported outcome claims are outside the public story. Do not claim insurance, certifications, warranties, install durations, or years of experience unless the owner confirms them.
 

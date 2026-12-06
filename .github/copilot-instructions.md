@@ -10,7 +10,7 @@ This repository is public and published by GitHub Pages. Never commit secrets, t
 
 ## Project Overview
 
-This is the static GitHub Pages site for **Novixel Labs** in Dawson Creek, BC. Since 2026-12-06 it leads with **Novixel Auto Accessories**: remote starter installs first, then vehicle accessories. Custom software is a secondary offer. It uses vanilla HTML, CSS, and JavaScript with no build step.
+This is the static GitHub Pages site for **Novixel Labs** in Dawson Creek, BC. Since 2026-12-06 it leads with its **Auto Division** ("Novixel Labs Auto Division"); the business name stays Novixel Labs: remote starter installs first, then vehicle accessories. Custom software is a secondary offer. It uses vanilla HTML, CSS, and JavaScript with no build step.
 
 Public copy must not imply a staff size or disclose founder, family, revenue, customer-count, or other private details. Don't claim insurance, certifications, warranties, install times, or experience unless the owner confirms them. Don't advertise oilfield, fleet communications, two-way radio, rig phone, or cell booster services.
 

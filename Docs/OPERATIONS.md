@@ -25,16 +25,24 @@ Verified from this repository and public endpoints:
 - Font Awesome loads with a Subresource Integrity hash.
 - Internal docs and tooling are excluded from the published site by `_config.yml`. They remain visible in the public GitHub repository.
 
+Verified after the 2026-12-06 deploy:
+
+- A live submission through novixel.ca was accepted end to end: Turnstile verified by the Worker, the record was stored with vehicle details intact, the notification email arrived, and the page showed "Request Received". The test records and email were then deleted by the owner.
+- The deployed intake Worker returns sanitized errors in the `{ ok: false, stage, error }` format and rejects requests without an allowed origin (`403`, stage `origin`).
+- Internal docs, tooling, and retired assets return `404` on the published site.
+
 Reported by the owner, not verified here:
 
 - The intake Worker has Workers Logs enabled through `wrangler.jsonc` observability settings.
-- Apps Script notifier v2 is installed.
+- Apps Script notifier v2 is installed with On change and 5-minute triggers.
+- GitHub Actions jobs are blocked by an account billing lock, so CI validation does not run until billing is fixed. Pages deployment is unaffected.
 
 ## Pending Work
 
-- [ ] **Intake end-to-end verification** (in progress in the NovCRM repository). Check Railway service health first, because NovaLite's Railway service is down. Then negative tests that create no records, and one labelled production test through the live form, deleted afterwards through the governed path.
-- [ ] **Worker error responses.** The deployed Worker returns upstream details (internal URL, upstream body, Turnstile error codes) in error JSON. Return only `{ ok: false, stage, error }` and log the details server-side without personal data.
-- [ ] **Worker validation.** Add field length limits, enum checks, Turnstile hostname/action checks (`contact-intake`), and an upstream timeout.
+- [x] **Intake end-to-end verification** — live submission verified 2026-12-06 (see Status).
+- [x] **Worker error responses** — sanitized `{ ok: false, stage, error }` format observed live on 2026-12-06.
+- [ ] **Worker validation details.** Confirm field length limits, enum checks, Turnstile hostname/action checks (`contact-intake`), upstream timeout, and that rejected requests create no records. Record the NovCRM session's evidence here.
+- [ ] **GitHub billing.** Clear the account billing lock so the `Validate site` workflow runs again.
 - [ ] **Retention.** Prove the 12-month purge promised in `privacy.html` runs (count-only dry run first). Notification emails are copies of inquiry records and need the same retention.
 - [ ] **Response security headers** (section 1).
 - [ ] **HSTS** (section 2).
