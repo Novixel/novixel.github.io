@@ -63,6 +63,8 @@ Respect reduced-motion preferences, enlarged text, keyboard navigation, visible 
 
 This repository contains the static HTML, CSS, JavaScript, metadata, route compatibility pages, documentation, and dependency-free validation used by GitHub Pages.
 
+`/rigs/` (Rig Finder, a free resource) is deployed from the separate `Novixel/rigs` repository as a GitHub Pages project site under this custom domain. This repository only links to it; its availability must be checked at the live URL.
+
 The following concerns are external and must be inspected at their own source of truth before making operational claims:
 
 - Cloudflare routing, response headers, CSP reporting, HSTS, Turnstile keys, and the `/api/send-email` Worker.

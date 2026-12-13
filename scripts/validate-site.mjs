@@ -56,6 +56,8 @@ const prohibitedPaths = [
     "products/products-data.js",
 ];
 const allowedDynamicPaths = new Set(["/api/send-email"]);
+// Served by separate GitHub Pages project repositories under this custom domain, not by this repo.
+const projectSitePaths = new Set(["/rigs/"]);
 const requiredIntents = [
     "free-workflow-call",
     "workflow-audit",
@@ -225,7 +227,7 @@ function resolveReference(sourceRelativePath, originalValue) {
         fail(sourceRelativePath + ": malformed URL encoding: " + originalValue);
         return null;
     }
-    if (decodedPath.startsWith("/") && allowedDynamicPaths.has(decodedPath)) {
+    if (decodedPath.startsWith("/") && (allowedDynamicPaths.has(decodedPath) || projectSitePaths.has(decodedPath))) {
         return null;
     }
 

@@ -33,6 +33,8 @@ Supporting public pages:
 | `privacy.html` | Inquiry privacy and 12-month retention notice |
 | `game.html` | Interactive lab page (noindexed) |
 
+`/rigs/` (Rig Finder, a free resource on the Software tab) is not in this repository. It is a separate GitHub Pages project site from the `Novixel/rigs` repository, served under this custom domain, so it is excluded from `sitemap.xml` and listed in `projectSitePaths` in the validator.
+
 Older URLs remain as tiny noindexed redirect pages that send visitors to the Software tab or another current page. They are excluded from `sitemap.xml`. There is no checkout or download flow.
 
 NovaLite's lander (`try.novalite.app`) returned 404 on 2026-12-06, so the site shows NovaLite as offline project proof with no outbound link. Restore links only after the lander is verified live.
