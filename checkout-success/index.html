@@ -7,42 +7,48 @@
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://novixel.ca/checkout-success/">
     <title>Storefront Retired | Novixel Labs</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="../style.css?v=15">
-    <link rel="icon" href="../FavIcon.ico">
+    <meta name="theme-color" content="#070908">
+    <link rel="stylesheet" href="/style.css?v=23">
+    <link rel="icon" href="/FavIcon.ico" sizes="any">
 </head>
-<body class="dark-mode">
-    <div class="container">
-        <header class="header">
-            <a href="/" class="logoBtn" aria-label="Novixel Labs home">
-                <img class="mainlogo" src="../Novixel-icon-Trans1.png" alt="Novixel Labs logo" width="64" height="64">
+<body class="dark-mode" data-section="none">
+    <!-- layout:header -->
+    <a class="skipLink" href="#main">Skip to content</a>
+    <header class="siteHeader">
+        <div class="container headerInner">
+            <a class="brand" href="/">
+                <img src="/assets/novixel-logo-128.webp" width="38" height="38" alt="">
+                <span>Novixel <span class="brandSub">Labs</span></span>
             </a>
-            <div class="headline">
-                <h1>Novixel Labs</h1>
-                <p class="subhead">Custom Software &amp; Vehicle Electronics <span class="location">Dawson Creek, BC</span></p>
+            <nav class="siteNav" aria-label="Main">
+                <a href="/auto/" data-nav="auto">Automotive</a>
+                <a href="/software/" data-nav="software">Software</a>
+                <a href="/projects/" data-nav="projects">Projects</a>
+                <a href="/game/" data-nav="game">Games</a>
+                <a href="/about/" data-nav="about">About</a>
+                <a href="/contact/" data-nav="contact">Contact</a>
+            </nav>
+            <div class="headerActions">
+                <a class="btn primary small" href="/contact/?intent=tech-support">Get a Quote</a>
+                <button class="iconBtn" type="button" data-theme-toggle aria-label="Use light color mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"></use></svg></button>
             </div>
-            <button class="iconBtn fas fa-sun" type="button" data-theme-toggle aria-label="Toggle color mode"></button>
-        </header>
+        </div>
+    </header>
+    <!-- /layout:header -->
 
-        <hr class="separator">
-
-        <nav class="tab" aria-label="Primary navigation">
-            <a class="tablinks" href="/">Home</a>
-            <a class="tablinks" href="/?tab=RemoteStarts">Remote Starts</a>
-            <a class="tablinks" href="/?tab=Accessories">Accessories</a>
-            <a class="tablinks" href="/?tab=Software">Software</a>
-            <a class="tablinks" href="/?tab=About">About</a>
-            <a class="tablinks" href="/?tab=Contact">Contact</a>
-        </nav>
-
-        <main class="panelStack">
+    <main id="main" class="pageMain">
+        <div class="container panelStack">
             <section class="heroCard heroIntro">
+                <ol class="breadcrumbs" aria-label="Breadcrumb">
+                    <li><a href="/">Home</a></li>
+                    <li aria-current="page">Checkout</li>
+                </ol>
                 <span class="status archive">Storefront Retired</span>
-                <h2 class="heroTitle">Downloads are no longer sold here.</h2>
+                <h1 class="heroTitle">Downloads are no longer sold here.</h1>
                 <p class="lead">Novixel Labs has retired its old product checkout and download system so the website can focus on local remote starter installs and custom software.</p>
                 <div class="ctaRow">
-                    <a class="btn primary" href="/?tab=Contact&amp;intent=other">Ask About an Old Product</a>
-                    <a class="btn ghost" href="/?tab=RemoteStarts">View Remote Starts</a>
+                    <a class="btn primary" href="/contact/?intent=other">Ask About an Old Product</a>
+                    <a class="btn ghost" href="/auto/">View Remote Starts</a>
                 </div>
             </section>
 
@@ -50,20 +56,50 @@
                 <h2>Need help with an old link?</h2>
                 <p>No purchase or download is confirmed by arriving on this page. If you followed an outdated checkout link, email <a href="mailto:Novixel@novixel.ca">Novixel@novixel.ca</a> and include the page you came from. Do not send card details or private account credentials.</p>
             </section>
-        </main>
+        </div>
+    </main>
 
-        <footer class="footer">
-            <hr class="separator">
-            <div class="footerLinks">
-                <a href="/?tab=RemoteStarts">Remote Starts</a>
-                <a href="/?tab=Software">Software</a>
-                <a href="/rigs/">Rig Finder</a>
-                <a href="/?tab=Contact">Contact</a>
-                <a href="/privacy.html">Privacy</a>
+    <!-- layout:footer -->
+    <footer class="siteFooter">
+        <div class="container footerGrid">
+            <div class="footerBrand">
+                <a class="brand" href="/">
+                    <img src="/assets/novixel-logo-128.webp" width="38" height="38" alt="" loading="lazy">
+                    <span>Novixel <span class="brandSub">Labs</span></span>
+                </a>
+                <p>Remote starters, vehicle accessories and custom software. Founder-run in Dawson Creek, BC, serving the Peace Region.</p>
+                <div class="footerContact">
+                    <a href="tel:+12502194276"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg>(250) 219-4276</a>
+                    <a href="mailto:Novixel@novixel.ca"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-mail"></use></svg>Novixel@novixel.ca</a>
+                </div>
             </div>
-            <p class="tiny muted">&copy; 2026 Novixel Labs. All rights reserved.</p>
-        </footer>
-    </div>
-    <script src="../script.js?v=6"></script>
+            <nav aria-labelledby="footer-auto">
+                <h2 id="footer-auto">Automotive</h2>
+                <a href="/auto/">Remote starters</a>
+                <a href="/auto/#accessories">Vehicle accessories</a>
+                <a href="/auto/#deposit">Booking &amp; deposit</a>
+                <a href="/auto/#faq">Remote start FAQ</a>
+            </nav>
+            <nav aria-labelledby="footer-software">
+                <h2 id="footer-software">Software</h2>
+                <a href="/software/">Custom software</a>
+                <a href="/projects/">Projects</a>
+                <a href="https://gotorig.ca/">GoToRig</a>
+                <a href="/game/">Free browser games</a>
+            </nav>
+            <nav aria-labelledby="footer-company">
+                <h2 id="footer-company">Company</h2>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+                <a href="/privacy.html">Privacy</a>
+            </nav>
+        </div>
+        <div class="container footerBase">
+            <p>&copy; 2026 Novixel Labs &middot; Dawson Creek, BC</p>
+            <p><a href="/contact/?intent=tech-support">Get a Remote Start Quote</a></p>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+    <script src="/script.js?v=11"></script>
 </body>
 </html>

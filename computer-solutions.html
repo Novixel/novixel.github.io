@@ -6,40 +6,84 @@
     <title>Local Computer Help | Novixel Labs</title>
     <meta name="description" content="Selective premium computer setup, diagnostics, troubleshooting, and technical support from Novixel in Dawson Creek, BC.">
     <link rel="canonical" href="https://novixel.ca/computer-solutions.html">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css?v=15">
-    <link rel="icon" href="FavIcon.ico">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Novixel Labs">
+    <meta property="og:url" content="https://novixel.ca/computer-solutions.html">
+    <meta property="og:title" content="Local Computer Help | Novixel Labs">
+    <meta property="og:description" content="Selective premium computer setup, diagnostics, troubleshooting, and technical support from Novixel in Dawson Creek, BC.">
+    <meta property="og:image" content="https://novixel.ca/images/og/og-novixel.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#070908">
+    <link rel="stylesheet" href="/style.css?v=23">
+    <link rel="icon" href="/FavIcon.ico" sizes="any">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://novixel.ca/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Software",
+                "item": "https://novixel.ca/software/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Computer support",
+                "item": "https://novixel.ca/computer-solutions.html"
+            }
+        ]
+    }
+    </script>
 </head>
-<body class="dark-mode">
-    <div class="container">
-        <header class="header">
-            <a href="/" class="logoBtn" aria-label="Novixel Labs home">
-                <img class="mainlogo" src="Novixel-icon-Trans1.png" alt="Novixel logo" width="64" height="64">
+<body class="dark-mode" data-section="software">
+    <!-- layout:header -->
+    <a class="skipLink" href="#main">Skip to content</a>
+    <header class="siteHeader">
+        <div class="container headerInner">
+            <a class="brand" href="/">
+                <img src="/assets/novixel-logo-128.webp" width="38" height="38" alt="">
+                <span>Novixel <span class="brandSub">Labs</span></span>
             </a>
-            <div class="headline">
-                <h1>Novixel Labs</h1>
-                <p class="subhead">Auto Division &middot; Remote Starters &amp; Vehicle Electronics <span class="location">Dawson Creek, BC</span></p>
+            <nav class="siteNav" aria-label="Main">
+                <a href="/auto/" data-nav="auto">Automotive</a>
+                <a href="/software/" data-nav="software" aria-current="page">Software</a>
+                <a href="/projects/" data-nav="projects">Projects</a>
+                <a href="/game/" data-nav="game">Games</a>
+                <a href="/about/" data-nav="about">About</a>
+                <a href="/contact/" data-nav="contact">Contact</a>
+            </nav>
+            <div class="headerActions">
+                <a class="btn primary small" href="/contact/?intent=tech-support">Get a Quote</a>
+                <button class="iconBtn" type="button" data-theme-toggle aria-label="Use light color mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"></use></svg></button>
             </div>
-            <button class="iconBtn fas fa-sun" type="button" data-theme-toggle aria-label="Toggle color mode"></button>
-        </header>
-        <hr class="separator">
-        <nav class="tab" aria-label="Primary navigation">
-            <a class="tablinks" href="/">Home</a>
-            <a class="tablinks" href="/?tab=RemoteStarts">Remote Starts</a>
-            <a class="tablinks" href="/?tab=Accessories">Accessories</a>
-            <a class="tablinks" href="/?tab=Software">Software</a>
-            <a class="tablinks active" href="/computer-solutions.html" aria-current="page">Local Support</a>
-            <a class="tablinks" href="/?tab=Contact">Contact</a>
-        </nav>
+        </div>
+    </header>
+    <!-- /layout:header -->
 
-        <main class="panelStack">
+    <main id="main" class="pageMain">
+        <div class="container panelStack">
             <section class="heroCard heroIntro">
+                <ol class="breadcrumbs" aria-label="Breadcrumb">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/software/">Software</a></li>
+                    <li aria-current="page">Computer support</li>
+                </ol>
                 <span class="status premium">Selective Local Service</span>
-                <h2 class="heroTitle">Premium Local Technical Support</h2>
+                <h1 class="heroTitle">Premium Local Technical Support</h1>
                 <p class="lead">Novixel began with hands-on technical support, and still provides selected local setup, diagnostics, and troubleshooting work in the Dawson Creek area alongside remote starter and vehicle accessory installs.</p>
                 <div class="ctaRow">
-                    <a class="btn primary" href="/?tab=Contact&amp;intent=other">Request Support &rarr;</a>
-                    <a class="btn ghost" href="tel:+12502194276"><i class="fas fa-phone"></i> (250) 219-4276</a>
+                    <a class="btn primary" href="/contact/?intent=other">Request Support <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"></use></svg></a>
+                    <a class="btn ghost" href="tel:+12502194276"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg> (250) 219-4276</a>
                 </div>
             </section>
 
@@ -50,15 +94,15 @@
                 </div>
                 <div class="serviceGrid">
                     <article class="serviceCard">
-                        <h3><i class="fas fa-desktop"></i> Setup &amp; Migration</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-monitor"></use></svg> Setup &amp; Migration</h3>
                         <p>Computer setup, data transfer, software configuration, printers, backups, and device organization.</p>
                     </article>
                     <article class="serviceCard">
-                        <h3><i class="fas fa-tools"></i> Diagnostics</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-wrench"></use></svg> Diagnostics</h3>
                         <p>Slow systems, software issues, device troubleshooting, and practical repair guidance.</p>
                     </article>
                     <article class="serviceCard">
-                        <h3><i class="fas fa-wifi"></i> Networks &amp; Devices</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-wifi"></use></svg> Networks &amp; Devices</h3>
                         <p>Home or small-office connectivity, smart devices, Wi-Fi issues, and secure setup.</p>
                     </article>
                 </div>
@@ -73,24 +117,53 @@
                 <div class="offerAction">
                     <strong>Start with a message</strong>
                     <p>Include your device, issue, location, and preferred timing.</p>
-                    <a class="btn primary" href="/?tab=Contact&amp;intent=other">Contact Novixel</a>
+                    <a class="btn primary" href="/contact/?intent=other">Contact Novixel</a>
                 </div>
             </section>
-        </main>
-
-        <footer class="footer">
-            <hr class="separator">
-            <div class="footerLinks">
-            <a href="/?tab=RemoteStarts">Remote Starts</a>
-            <a href="/?tab=Accessories">Accessories</a>
-            <a href="/?tab=Software">Software</a>
-            <a href="/rigs/">Rig Finder</a>
-            <a href="/?tab=Contact">Contact</a>
-            <a href="/privacy.html">Privacy</a>
         </div>
-            <p class="tiny muted">&copy; 2026 Novixel Labs. All rights reserved.</p>
-        </footer>
-    </div>
-    <script src="script.js?v=6"></script>
+    </main>
+
+    <!-- layout:footer -->
+    <footer class="siteFooter">
+        <div class="container footerGrid">
+            <div class="footerBrand">
+                <a class="brand" href="/">
+                    <img src="/assets/novixel-logo-128.webp" width="38" height="38" alt="" loading="lazy">
+                    <span>Novixel <span class="brandSub">Labs</span></span>
+                </a>
+                <p>Remote starters, vehicle accessories and custom software. Founder-run in Dawson Creek, BC, serving the Peace Region.</p>
+                <div class="footerContact">
+                    <a href="tel:+12502194276"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg>(250) 219-4276</a>
+                    <a href="mailto:Novixel@novixel.ca"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-mail"></use></svg>Novixel@novixel.ca</a>
+                </div>
+            </div>
+            <nav aria-labelledby="footer-auto">
+                <h2 id="footer-auto">Automotive</h2>
+                <a href="/auto/">Remote starters</a>
+                <a href="/auto/#accessories">Vehicle accessories</a>
+                <a href="/auto/#deposit">Booking &amp; deposit</a>
+                <a href="/auto/#faq">Remote start FAQ</a>
+            </nav>
+            <nav aria-labelledby="footer-software">
+                <h2 id="footer-software">Software</h2>
+                <a href="/software/">Custom software</a>
+                <a href="/projects/">Projects</a>
+                <a href="https://gotorig.ca/">GoToRig</a>
+                <a href="/game/">Free browser games</a>
+            </nav>
+            <nav aria-labelledby="footer-company">
+                <h2 id="footer-company">Company</h2>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+                <a href="/privacy.html">Privacy</a>
+            </nav>
+        </div>
+        <div class="container footerBase">
+            <p>&copy; 2026 Novixel Labs &middot; Dawson Creek, BC</p>
+            <p><a href="/contact/?intent=tech-support">Get a Remote Start Quote</a></p>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+    <script src="/script.js?v=11"></script>
 </body>
 </html>

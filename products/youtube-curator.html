@@ -6,43 +6,85 @@
     <meta name="description" content="A custom content-workflow automation service for teams that need structured intake, review, editing, scheduling, and reporting.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://novixel.ca/products/youtube-curator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Novixel Labs">
+    <meta property="og:url" content="https://novixel.ca/products/youtube-curator.html">
+    <meta property="og:title" content="Content Workflow Automation | Novixel Labs">
+    <meta property="og:description" content="A custom content-workflow automation service for teams that need structured intake, review, editing, scheduling, and reporting.">
+    <meta property="og:image" content="https://novixel.ca/images/og/og-novixel.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Content Workflow Automation | Novixel Labs</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="../style.css?v=15">
-    <link rel="icon" href="../FavIcon.ico">
+    <meta name="theme-color" content="#070908">
+    <link rel="stylesheet" href="/style.css?v=23">
+    <link rel="icon" href="/FavIcon.ico" sizes="any">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://novixel.ca/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://novixel.ca/projects/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Content Workflow Automation",
+                "item": "https://novixel.ca/products/youtube-curator.html"
+            }
+        ]
+    }
+    </script>
 </head>
-<body class="dark-mode">
-    <div class="container">
-        <header class="header">
-            <a href="/" class="logoBtn" aria-label="Novixel Labs home">
-                <img class="mainlogo" src="../Novixel-icon-Trans1.png" alt="Novixel Labs logo" width="64" height="64">
+<body class="dark-mode" data-section="projects">
+    <!-- layout:header -->
+    <a class="skipLink" href="#main">Skip to content</a>
+    <header class="siteHeader">
+        <div class="container headerInner">
+            <a class="brand" href="/">
+                <img src="/assets/novixel-logo-128.webp" width="38" height="38" alt="">
+                <span>Novixel <span class="brandSub">Labs</span></span>
             </a>
-            <div class="headline">
-                <h1>Novixel Labs</h1>
-                <p class="subhead">Custom Software &amp; Vehicle Electronics <span class="location">Dawson Creek, BC</span></p>
+            <nav class="siteNav" aria-label="Main">
+                <a href="/auto/" data-nav="auto">Automotive</a>
+                <a href="/software/" data-nav="software">Software</a>
+                <a href="/projects/" data-nav="projects" aria-current="page">Projects</a>
+                <a href="/game/" data-nav="game">Games</a>
+                <a href="/about/" data-nav="about">About</a>
+                <a href="/contact/" data-nav="contact">Contact</a>
+            </nav>
+            <div class="headerActions">
+                <a class="btn primary small" href="/contact/?intent=tech-support">Get a Quote</a>
+                <button class="iconBtn" type="button" data-theme-toggle aria-label="Use light color mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-sun"></use></svg></button>
             </div>
-            <button class="iconBtn fas fa-sun" type="button" data-theme-toggle aria-label="Toggle color mode"></button>
-        </header>
+        </div>
+    </header>
+    <!-- /layout:header -->
 
-        <hr class="separator">
-
-        <nav class="tab" aria-label="Primary navigation">
-            <a class="tablinks" href="/">Home</a>
-            <a class="tablinks" href="/?tab=RemoteStarts">Remote Starts</a>
-            <a class="tablinks" href="/?tab=Accessories">Accessories</a>
-            <a class="tablinks active" href="/?tab=Software" aria-current="page">Software</a>
-            <a class="tablinks" href="/?tab=About">About</a>
-            <a class="tablinks" href="/?tab=Contact">Contact</a>
-        </nav>
-
-        <main class="panelStack">
+    <main id="main" class="pageMain">
+        <div class="container panelStack">
             <section class="heroCard heroIntro">
+                <ol class="breadcrumbs" aria-label="Breadcrumb">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects/">Projects</a></li>
+                    <li aria-current="page">Content Workflow Automation</li>
+                </ol>
                 <span class="status premium">Custom Service</span>
-                <h2 class="heroTitle">Content Workflow Automation</h2>
+                <h1 class="heroTitle">Content Workflow Automation</h1>
                 <p class="lead">Design a practical system around content intake, research, drafting, review, editing handoffs, scheduling, and reporting. The workflow is scoped to your tools, source rights, and approval requirements.</p>
                 <div class="ctaRow">
-                    <a class="btn primary" href="/?tab=Contact&amp;intent=custom-software">Describe Your Content Workflow</a>
-                    <a class="btn ghost" href="/?tab=Software">View Software Work</a>
+                    <a class="btn primary" href="/contact/?intent=custom-software">Describe Your Content Workflow</a>
+                    <a class="btn ghost" href="/software/">View Software Work</a>
                 </div>
             </section>
 
@@ -54,19 +96,19 @@
                 </div>
                 <div class="serviceGrid">
                     <article class="serviceCard">
-                        <h3><i class="fas fa-inbox" aria-hidden="true"></i> Intake</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-inbox"></use></svg> Intake</h3>
                         <p>Collect source material and requirements in a consistent queue.</p>
                     </article>
                     <article class="serviceCard">
-                        <h3><i class="fas fa-brain" aria-hidden="true"></i> Draft Assistance</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-brain"></use></svg> Draft Assistance</h3>
                         <p>Generate bounded drafts or metadata from approved material with sources and prompts kept visible.</p>
                     </article>
                     <article class="serviceCard">
-                        <h3><i class="fas fa-user-check" aria-hidden="true"></i> Review Gates</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-user-check"></use></svg> Review Gates</h3>
                         <p>Require approval before editing, scheduling, or publishing actions.</p>
                     </article>
                     <article class="serviceCard">
-                        <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Operational Reporting</h3>
+                        <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-chart-line"></use></svg> Operational Reporting</h3>
                         <p>Track queue state, turnaround, exceptions, and publishing status without inventing performance claims.</p>
                     </article>
                 </div>
@@ -105,23 +147,53 @@
                 <div class="offerAction">
                     <strong>No checkout or fixed package.</strong>
                     <p>Pricing follows discovery and a clearly scoped workflow.</p>
-                    <a class="btn primary" href="/?tab=Contact&amp;intent=custom-software">Start an Inquiry</a>
+                    <a class="btn primary" href="/contact/?intent=custom-software">Start an Inquiry</a>
                 </div>
             </section>
-        </main>
+        </div>
+    </main>
 
-        <footer class="footer">
-            <hr class="separator">
-            <div class="footerLinks">
-                <a href="/?tab=RemoteStarts">Remote Starts</a>
-                <a href="/?tab=Software">Software</a>
-                <a href="/rigs/">Rig Finder</a>
-                <a href="/?tab=Contact">Contact</a>
-                <a href="/privacy.html">Privacy</a>
+    <!-- layout:footer -->
+    <footer class="siteFooter">
+        <div class="container footerGrid">
+            <div class="footerBrand">
+                <a class="brand" href="/">
+                    <img src="/assets/novixel-logo-128.webp" width="38" height="38" alt="" loading="lazy">
+                    <span>Novixel <span class="brandSub">Labs</span></span>
+                </a>
+                <p>Remote starters, vehicle accessories and custom software. Founder-run in Dawson Creek, BC, serving the Peace Region.</p>
+                <div class="footerContact">
+                    <a href="tel:+12502194276"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-phone"></use></svg>(250) 219-4276</a>
+                    <a href="mailto:Novixel@novixel.ca"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-mail"></use></svg>Novixel@novixel.ca</a>
+                </div>
             </div>
-            <p class="tiny muted">&copy; 2026 Novixel Labs. All rights reserved.</p>
-        </footer>
-    </div>
-    <script src="../script.js?v=6"></script>
+            <nav aria-labelledby="footer-auto">
+                <h2 id="footer-auto">Automotive</h2>
+                <a href="/auto/">Remote starters</a>
+                <a href="/auto/#accessories">Vehicle accessories</a>
+                <a href="/auto/#deposit">Booking &amp; deposit</a>
+                <a href="/auto/#faq">Remote start FAQ</a>
+            </nav>
+            <nav aria-labelledby="footer-software">
+                <h2 id="footer-software">Software</h2>
+                <a href="/software/">Custom software</a>
+                <a href="/projects/">Projects</a>
+                <a href="https://gotorig.ca/">GoToRig</a>
+                <a href="/game/">Free browser games</a>
+            </nav>
+            <nav aria-labelledby="footer-company">
+                <h2 id="footer-company">Company</h2>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+                <a href="/privacy.html">Privacy</a>
+            </nav>
+        </div>
+        <div class="container footerBase">
+            <p>&copy; 2026 Novixel Labs &middot; Dawson Creek, BC</p>
+            <p><a href="/contact/?intent=tech-support">Get a Remote Start Quote</a></p>
+        </div>
+    </footer>
+    <!-- /layout:footer -->
+    <script src="/script.js?v=11"></script>
 </body>
 </html>

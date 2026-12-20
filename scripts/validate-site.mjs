@@ -8,6 +8,13 @@ const failures = [];
 
 const activePages = new Set([
     "index.html",
+    "auto/index.html",
+    "software/index.html",
+    "projects/index.html",
+    "about/index.html",
+    "contact/index.html",
+    "game/index.html",
+    "game/block-breaker/index.html",
     "computer-solutions.html",
     "atomic/index.html",
     "locallarry/index.html",
@@ -29,6 +36,8 @@ const compatibilityPages = new Set([
     "novatrade.html",
     "Novixel.html",
     "products.html",
+    // Splash for the old Rig Finder. Hidden while the Novixel/rigs Pages project site serves /rigs/.
+    "rigs/index.html",
     "products/ai-assistant-course.html",
     "products/ai-fundamentals.html",
     "products/course-bundle.html",
@@ -506,27 +515,102 @@ if (!robotsPath) {
     }
 }
 
+// The quote form lives on /contact/ since the 2026-12 move from homepage tabs to real pages.
 const indexSource = pageInfo.get("index.html")?.html ?? "";
+const contactSource = pageInfo.get("contact/index.html")?.html ?? "";
 const scriptSource = existsExactly("script.js") ? read("script.js") : "";
 for (const intent of requiredIntents) {
-    if (!indexSource.includes('value="' + intent + '"')) {
-        fail("index.html: missing inquiry intent option " + intent);
+    if (!contactSource.includes('value="' + intent + '"')) {
+        fail("contact/index.html: missing inquiry intent option " + intent);
     }
     if (!scriptSource.includes('"' + intent + '"') && !scriptSource.includes("'" + intent + "'")) {
         fail("script.js: missing allowlisted inquiry intent " + intent);
     }
 }
-if (!indexSource.includes("Get a Remote Start Quote")) {
-    fail('index.html: missing primary "Get a Remote Start Quote" CTA');
+for (const page of ["index.html", "auto/index.html"]) {
+    if (!(pageInfo.get(page)?.html ?? "").includes("Get a Remote Start Quote")) {
+        fail(page + ': missing primary "Get a Remote Start Quote" CTA');
+    }
 }
-if (!indexSource.includes('data-action="contact-intake"')) {
-    fail('index.html: Turnstile widget must declare data-action="contact-intake"');
+if (!contactSource.includes('data-action="contact-intake"')) {
+    fail('contact/index.html: Turnstile widget must declare data-action="contact-intake"');
 }
-if (!(indexSource + "\n" + scriptSource).includes("/api/send-email")) {
+if (!(contactSource + "\n" + scriptSource).includes("/api/send-email")) {
     fail("contact implementation must use same-origin /api/send-email");
 }
 if (!/\bformProps\.consent\s*=\s*formData\.has\(\s*['"]consent['"]\s*\)\s*;/.test(scriptSource)) {
     fail("script.js: inquiry consent must be serialized as a boolean");
+}
+
+// Search and sharing basics for every indexable page.
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+for (const activePage of activePages) {
+    const html = pageInfo.get(activePage)?.html;
+    if (!html) {
+        continue;
+    }
+    const titles = html.match(/<title>([\s\S]*?)<\/title>/gi) ?? [];
+    const title = titles.length === 1 ? titles[0].replace(/<\/?title>/gi, "").trim() : "";
+    if (!title) {
+        fail(activePage + ": expected exactly one non-empty <title>");
+    } else if (seenTitles.has(title)) {
+        fail(activePage + ": <title> duplicates " + seenTitles.get(title));
+    } else {
+        seenTitles.set(title, activePage);
+    }
+    const descriptionTag = getTags(html, "meta").find(
+        (tag) => (getAttribute(tag, "name") ?? "").toLowerCase() === "description",
+    );
+    const description = descriptionTag ? (getAttribute(descriptionTag, "content") ?? "").trim() : "";
+    if (!description) {
+        fail(activePage + ": missing meta description");
+    } else if (seenDescriptions.has(description)) {
+        fail(activePage + ": meta description duplicates " + seenDescriptions.get(description));
+    } else {
+        seenDescriptions.set(description, activePage);
+    }
+    const h1Count = (html.match(/<h1\b/gi) ?? []).length;
+    if (h1Count !== 1) {
+        fail(activePage + ": expected exactly one <h1>, found " + h1Count);
+    }
+    if (!getTags(html, "meta").some((tag) => getAttribute(tag, "property") === "og:image")) {
+        fail(activePage + ": missing og:image");
+    }
+}
+
+// Images need alt text (empty is fine for decoration) and intrinsic dimensions to avoid layout shift.
+for (const [relativePath, info] of pageInfo) {
+    for (const tag of getTags(info.html, "img")) {
+        if (getAttribute(tag, "alt") === null) {
+            fail(relativePath + ": <img> is missing an alt attribute: " + tag);
+        }
+        if (activePages.has(relativePath) && (getAttribute(tag, "width") === null || getAttribute(tag, "height") === null)) {
+            fail(relativePath + ": <img> needs width and height: " + tag);
+        }
+    }
+}
+
+// Every icon a page uses must exist in the sprite (rebuild it with scripts/build-icons.mjs).
+// Scripts build some icon names at runtime, so only HTML is checked here.
+const spritePath = existsExactly("assets/icons.svg");
+if (spritePath) {
+    // One malformed comment makes browsers drop the whole sprite, so every icon vanishes.
+    for (const match of fs.readFileSync(spritePath, "utf8").matchAll(/<!--([\s\S]*?)-->/g)) {
+        if (match[1].includes("--")) {
+            fail("assets/icons.svg: XML comments must not contain --");
+        }
+    }
+}
+const spriteIds = new Set(
+    spritePath ? Array.from(fs.readFileSync(spritePath, "utf8").matchAll(/<symbol id="([^"]+)"/g), (match) => match[1]) : [],
+);
+for (const [relativePath, info] of pageInfo) {
+    for (const match of info.html.matchAll(/\/assets\/icons\.svg#([a-z0-9-]+)/g)) {
+        if (!spriteIds.has(match[1])) {
+            fail(relativePath + ": icon #" + match[1] + " is not in assets/icons.svg");
+        }
+    }
 }
 
 const privacySource = pageInfo.get("privacy.html")?.html ?? "";

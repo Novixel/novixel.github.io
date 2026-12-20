@@ -1,15 +1,7 @@
-// Novixel Labs public-site behaviors.
+// Novixel Labs public-site behaviors: legacy link redirects, color mode, and the quote form.
 
 window.NOVIXEL_INTAKE_ENDPOINT = window.NOVIXEL_INTAKE_ENDPOINT || '';
-window.NOVIXEL_APPOINTMENT_URL = 'https://calendar.app.google/7e4VhS88ChjqZPnR7';
 
-var NOVIXEL_TABS = ['Home', 'RemoteStarts', 'Accessories', 'Software', 'About', 'Contact'];
-// Retired tab names that still appear in older links, posts, and supporting pages.
-var NOVIXEL_TAB_ALIASES = {
-    services: 'RemoteStarts',
-    projects: 'Software',
-    products: 'Software'
-};
 // The intent values are a contract with the external intake Worker; keep them unchanged.
 // The visible request type is added to the description so mapped labels stay readable.
 var NOVIXEL_INTENTS = [
@@ -23,6 +15,142 @@ var NOVIXEL_INTENTS = [
     'other'
 ];
 
+function isAllowedIntent(value) {
+    return NOVIXEL_INTENTS.indexOf(value) !== -1;
+}
+
+// ---------------------------------------------------------------------------
+// Legacy links. Until 2026-12 the home page was a tab interface reached with
+// /?tab=<Name>, /#<Name> and /?tab=Contact&intent=<value>. Those links live on
+// in posts, ads and bookmarks, so the home page forwards them to the real pages.
+// ---------------------------------------------------------------------------
+var NOVIXEL_LEGACY_TABS = {
+    home: '/',
+    remotestarts: '/auto/',
+    services: '/auto/',
+    accessories: '/auto/#accessories',
+    software: '/software/',
+    products: '/software/',
+    projects: '/projects/',
+    about: '/about/',
+    contact: '/contact/'
+};
+
+function legacyDestination(location) {
+    var path = location.pathname;
+    if (path !== '/' && path !== '/index.html') return null;
+
+    var query = new URLSearchParams(location.search);
+    var tab = String(query.get('tab') || location.hash.replace('#', '')).toLowerCase();
+    var intent = query.get('intent');
+    var target = Object.prototype.hasOwnProperty.call(NOVIXEL_LEGACY_TABS, tab) ? NOVIXEL_LEGACY_TABS[tab] : null;
+
+    if (isAllowedIntent(intent) && (!target || target === '/' || target === '/contact/')) {
+        return '/contact/?intent=' + encodeURIComponent(intent);
+    }
+    return target;
+}
+
+(function redirectLegacyLinks() {
+    var destination = legacyDestination(window.location);
+    if (destination === '/') {
+        // Already on the home page: just tidy the old ?tab=Home / #home out of the address bar.
+        window.history.replaceState(null, '', '/');
+    } else if (destination) {
+        window.location.replace(destination);
+    }
+})();
+
+// ---------------------------------------------------------------------------
+// Color mode. Dark is the default; a saved choice wins.
+// ---------------------------------------------------------------------------
+function setThemeButtonState(isDark) {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function(button) {
+        button.setAttribute('aria-label', isDark ? 'Use light color mode' : 'Use dark color mode');
+        button.setAttribute('aria-pressed', isDark ? 'false' : 'true');
+        var use = button.querySelector('use');
+        if (use) use.setAttribute('href', '/assets/icons.svg#i-' + (isDark ? 'sun' : 'moon'));
+    });
+}
+
+function applySavedTheme() {
+    var savedTheme = null;
+    try {
+        savedTheme = localStorage.getItem('novixel-theme');
+    } catch (error) {
+        savedTheme = null;
+    }
+    var isDark = savedTheme !== 'light';
+    document.body.classList.toggle('dark-mode', isDark);
+    setThemeButtonState(isDark);
+}
+
+function toggleTheme() {
+    var isDark = document.body.classList.toggle('dark-mode');
+    setThemeButtonState(isDark);
+    try {
+        localStorage.setItem('novixel-theme', isDark ? 'dark' : 'light');
+    } catch (error) {
+        // Browsers may disable storage in privacy-restricted modes.
+    }
+}
+
+function initThemeToggle() {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function(button) {
+        button.addEventListener('click', toggleTheme);
+    });
+}
+
+// ---------------------------------------------------------------------------
+// Header brand intro: the green word after "Novixel" flicks through what the
+// business does, then settles back on "Labs". Plays on every load of the home
+// page (only there), never with reduced motion, and not on narrow phones (where
+// the word is hidden or would crowd the quote button). The real "Labs" text stays in place for
+// layout and screen readers; the cycling word is a decorative overlay.
+// ---------------------------------------------------------------------------
+var BRAND_WORDS = ['Labs', 'Computers', 'Automotive', 'Software', 'Gaming', 'Automation', 'AI', 'Labs'];
+var BRAND_WORD_MS = 280;      // about 3.5 words a second
+var BRAND_FIRST_HOLD_MS = 550; // show "Labs" briefly before it starts
+
+function cycleBrandWord() {
+    var sub = document.querySelector('.siteHeader .brandSub');
+    if (!sub || prefersReducedMotion()) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 480px)').matches) return;
+    var path = window.location.pathname;
+    if (path !== '/' && path !== '/index.html') return;
+
+    var overlay = null;
+    function show(word) {
+        if (overlay) overlay.remove();
+        overlay = document.createElement('span');
+        overlay.className = 'brandCycle';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.textContent = word;
+        sub.appendChild(overlay);
+    }
+
+    sub.classList.add('isCycling');
+    show(BRAND_WORDS[0]);
+    var index = 0;
+    window.setTimeout(function step() {
+        index += 1;
+        show(BRAND_WORDS[index]);
+        if (index < BRAND_WORDS.length - 1) {
+            window.setTimeout(step, BRAND_WORD_MS);
+        } else {
+            window.setTimeout(function() {
+                if (overlay) overlay.remove();
+                sub.classList.remove('isCycling');
+            }, 400);
+        }
+    }, BRAND_FIRST_HOLD_MS);
+}
+
+// ---------------------------------------------------------------------------
+// Quote form (contact page only). Vehicle requests collect vehicle details;
+// software requests collect business details. Hidden fieldsets are disabled
+// so their required fields never block submission and their values are never sent.
+// ---------------------------------------------------------------------------
 function isLocalHost() {
     return window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 }
@@ -36,174 +164,6 @@ function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function scrollOptions(block) {
-    return {
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: block || 'start'
-    };
-}
-
-// Color mode
-function setDarkModeButtonIcon(isDark) {
-    document.querySelectorAll('[data-theme-toggle], .iconBtn').forEach(function(button) {
-        button.classList.remove('fa-moon', 'fa-sun');
-        button.classList.add(isDark ? 'fa-sun' : 'fa-moon');
-        button.setAttribute('aria-label', isDark ? 'Use light color mode' : 'Use dark color mode');
-    });
-}
-
-function setInitialDarkMode() {
-    var savedTheme = null;
-    try {
-        savedTheme = localStorage.getItem('novixel-theme');
-    } catch (error) {
-        savedTheme = null;
-    }
-
-    var isDark = savedTheme !== 'light';
-    document.body.classList.toggle('dark-mode', isDark);
-    setDarkModeButtonIcon(isDark);
-}
-
-function toggleDarkMode() {
-    var isDark = document.body.classList.toggle('dark-mode');
-    setDarkModeButtonIcon(isDark);
-    try {
-        localStorage.setItem('novixel-theme', isDark ? 'dark' : 'light');
-    } catch (error) {
-        // Browsers may disable storage in privacy-restricted modes.
-    }
-}
-
-function toggleLogo() {
-    var logo = document.querySelector('.mainlogo');
-    if (!logo) return;
-    var currentSource = logo.getAttribute('src') || '';
-    logo.setAttribute(
-        'src',
-        currentSource.indexOf('Trans1.png') !== -1
-            ? currentSource.replace('Trans1.png', 'Trans2.png')
-            : currentSource.replace('Trans2.png', 'Trans1.png')
-    );
-}
-
-function initHeaderControls() {
-    document.querySelectorAll('[data-theme-toggle]').forEach(function(button) {
-        button.addEventListener('click', toggleDarkMode);
-    });
-    document.querySelectorAll('[data-logo-toggle]').forEach(function(button) {
-        button.addEventListener('click', toggleLogo);
-    });
-}
-
-// Tab navigation
-function canonicalTabName(value) {
-    var requested = String(value || '').toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(NOVIXEL_TAB_ALIASES, requested)) {
-        return NOVIXEL_TAB_ALIASES[requested];
-    }
-    return NOVIXEL_TABS.find(function(tabName) {
-        return tabName.toLowerCase() === requested;
-    }) || null;
-}
-
-function isAllowedIntent(value) {
-    return NOVIXEL_INTENTS.indexOf(value) !== -1;
-}
-
-function tabLocation(tabName, intent) {
-    var url = new URL(window.location.href);
-    url.hash = '';
-
-    if (tabName === 'Home') {
-        url.searchParams.delete('tab');
-    } else {
-        url.searchParams.set('tab', tabName);
-    }
-
-    if (tabName === 'Contact' && isAllowedIntent(intent)) {
-        url.searchParams.set('intent', intent);
-    } else {
-        url.searchParams.delete('intent');
-    }
-
-    return url.pathname + url.search;
-}
-
-function activateTab(tabName, options) {
-    var settings = options || {};
-    var resolvedTab = canonicalTabName(tabName);
-    var panel = resolvedTab ? document.getElementById(resolvedTab) : null;
-    if (!panel) return false;
-
-    document.querySelectorAll('.tabcontent').forEach(function(item) {
-        item.hidden = item !== panel;
-    });
-
-    document.querySelectorAll('.tablinks[role="tab"]').forEach(function(tab) {
-        var isActive = tab.getAttribute('data-tab-target') === resolvedTab;
-        tab.classList.toggle('active', isActive);
-        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tab.setAttribute('tabindex', isActive ? '0' : '-1');
-    });
-
-    var intent = isAllowedIntent(settings.intent) ? settings.intent : '';
-    if (settings.updateUrl !== false && window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', tabLocation(resolvedTab, intent));
-    }
-
-    if (settings.focusTab) {
-        var activeTab = document.getElementById('tab-' + resolvedTab);
-        if (activeTab) activeTab.focus();
-    } else if (settings.focusPanel) {
-        panel.focus({ preventScroll: true });
-        panel.scrollIntoView(scrollOptions('start'));
-    }
-
-    return true;
-}
-
-function initTabNavigation() {
-    var tabs = Array.from(document.querySelectorAll('.tablinks[role="tab"]'));
-    if (!tabs.length) return;
-
-    tabs.forEach(function(tab, index) {
-        tab.addEventListener('click', function() {
-            activateTab(tab.getAttribute('data-tab-target'), {
-                updateUrl: true
-            });
-        });
-
-        tab.addEventListener('keydown', function(event) {
-            var nextIndex = null;
-            if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-            if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-            if (event.key === 'Home') nextIndex = 0;
-            if (event.key === 'End') nextIndex = tabs.length - 1;
-            if (nextIndex === null) return;
-
-            event.preventDefault();
-            var nextTab = tabs[nextIndex];
-            activateTab(nextTab.getAttribute('data-tab-target'), {
-                updateUrl: true,
-                focusTab: true
-            });
-        });
-    });
-
-    document.querySelectorAll('[data-tab-target]:not([role="tab"])').forEach(function(control) {
-        control.addEventListener('click', function() {
-            activateTab(control.getAttribute('data-tab-target'), {
-                updateUrl: true,
-                focusPanel: true
-            });
-        });
-    });
-}
-
-// Quote form modes. Vehicle requests collect vehicle details; software requests
-// collect business details. Hidden fieldsets are disabled so their required
-// fields never block submission and their values are never sent.
 var FORM_MODE_BY_INTENT = {
     'tech-support': 'remote',
     'product-question': 'remote',
@@ -258,6 +218,9 @@ function updateContactFormMode() {
     }
     var descriptionLabel = form.querySelector('[data-description-label]');
     if (descriptionLabel) descriptionLabel.innerHTML = DESCRIPTION_LABELS[mode];
+
+    var heading = document.querySelector('[data-form-heading]');
+    if (heading) heading.textContent = isVehicle ? 'Request a quote' : 'Tell us about your project';
 }
 
 function selectContactIntent(intent) {
@@ -266,25 +229,6 @@ function selectContactIntent(intent) {
     if (helpCategory) helpCategory.value = intent;
     updateContactFormMode();
     return true;
-}
-
-function firstEmptyField(form) {
-    var fields = form.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]), textarea');
-    for (var index = 0; index < fields.length; index += 1) {
-        var field = fields[index];
-        if (!field.disabled && !field.closest('[hidden]') && !field.value.trim()) return field;
-    }
-    return null;
-}
-
-function focusContactForm() {
-    var form = document.getElementById('contactForm');
-    if (!form) return;
-    form.scrollIntoView(scrollOptions('start'));
-    window.setTimeout(function() {
-        var target = firstEmptyField(form) || document.getElementById('workflow_description');
-        if (target) target.focus({ preventScroll: true });
-    }, prefersReducedMotion() ? 0 : 150);
 }
 
 var VEHICLE_FIELDS = [
@@ -318,66 +262,6 @@ function buildIntakePayload(form, formProps) {
     return formProps;
 }
 
-function prepareContact(intent) {
-    var resolvedIntent = isAllowedIntent(intent) ? intent : 'other';
-    activateTab('Contact', {
-        updateUrl: true,
-        intent: resolvedIntent
-    });
-    selectContactIntent(resolvedIntent);
-    focusContactForm();
-}
-
-function initContactCtas() {
-    document.querySelectorAll('[data-contact-intent]').forEach(function(control) {
-        control.addEventListener('click', function() {
-            prepareContact(control.getAttribute('data-contact-intent'));
-        });
-    });
-
-    document.querySelectorAll('[data-focus-target]').forEach(function(control) {
-        control.addEventListener('click', function() {
-            var target = document.querySelector(control.getAttribute('data-focus-target'));
-            if (!target) return;
-            target.scrollIntoView(scrollOptions('start'));
-            var firstField = target.querySelector('input:not([type="hidden"]), select, textarea, button');
-            if (firstField) {
-                window.setTimeout(function() {
-                    firstField.focus({ preventScroll: true });
-                }, prefersReducedMotion() ? 0 : 150);
-            }
-        });
-    });
-}
-
-function openInitialTab() {
-    var query = new URLSearchParams(window.location.search);
-    var queryTab = canonicalTabName(query.get('tab'));
-    var legacyHashTab = canonicalTabName(window.location.hash.replace('#', ''));
-    var intent = query.get('intent');
-    var validIntent = isAllowedIntent(intent) ? intent : '';
-    var tabName = queryTab || legacyHashTab || (validIntent ? 'Contact' : 'Home');
-
-    activateTab(tabName, {
-        updateUrl: false,
-        intent: validIntent
-    });
-
-    if (validIntent && tabName === 'Contact') {
-        selectContactIntent(validIntent);
-    }
-
-    var aliasedQueryTab = queryTab && query.get('tab') !== queryTab;
-    if ((legacyHashTab || aliasedQueryTab || (intent && !validIntent)) && window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', tabLocation(tabName, validIntent));
-    }
-
-    window.setTimeout(function() {
-        window.scrollTo(0, 0);
-    }, 0);
-}
-
-// Contact form
 function showFormStatus(statusElement, message, isError) {
     if (!statusElement) return;
     statusElement.textContent = message;
@@ -412,7 +296,7 @@ function publicErrorMessage(response, body) {
     return 'The request service is temporarily unavailable. Please call or text (250) 219-4276, or email Novixel@novixel.ca.';
 }
 
-function initAjaxContactForm() {
+function initContactForm() {
     var form = document.getElementById('contactForm');
     if (!form) return;
 
@@ -423,7 +307,9 @@ function initAjaxContactForm() {
 
     var helpCategory = document.getElementById('help_category');
     if (helpCategory) helpCategory.addEventListener('change', updateContactFormMode);
-    updateContactFormMode();
+
+    var requestedIntent = new URLSearchParams(window.location.search).get('intent');
+    if (!selectContactIntent(requestedIntent)) updateContactFormMode();
 
     form.addEventListener('submit', function(event) {
         event.preventDefault();
@@ -493,14 +379,13 @@ function initAjaxContactForm() {
 
             form.hidden = true;
             if (statusMessage) statusMessage.hidden = true;
-            // Buttons that scroll to the form would do nothing once it's hidden.
-            document.querySelectorAll('[data-focus-target="#contactForm"]').forEach(function(button) {
-                button.hidden = true;
-            });
             if (successMessage) {
                 successMessage.hidden = false;
                 successMessage.focus();
-                successMessage.scrollIntoView(scrollOptions('center'));
+                successMessage.scrollIntoView({
+                    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                    block: 'center'
+                });
             }
         })
         .catch(function(error) {
@@ -520,6 +405,9 @@ function initAjaxContactForm() {
     });
 }
 
+// This script runs at the end of the document, before the deferred Turnstile
+// script renders the widget. Compact mode stays usable below the 300px
+// minimum width required by the flexible widget.
 function configureTurnstileSize() {
     var widget = document.querySelector('.cf-turnstile');
     if (!widget) return;
@@ -527,24 +415,8 @@ function configureTurnstileSize() {
     widget.setAttribute('data-size', compact ? 'compact' : 'flexible');
 }
 
-// This script runs at the end of the document, before the deferred Turnstile
-// script renders the widget. Compact mode stays usable below the 300px
-// minimum width required by the flexible widget.
 configureTurnstileSize();
-
-document.addEventListener('DOMContentLoaded', function() {
-    setInitialDarkMode();
-    initHeaderControls();
-    initTabNavigation();
-    initContactCtas();
-    initAjaxContactForm();
-    openInitialTab();
-});
-
-// Backward-compatible globals for older cached markup.
-window.toggleDarkMode = toggleDarkMode;
-window.CoolThing = toggleLogo;
-window.prepareContact = prepareContact;
-window.openTab = function(event, tabName) {
-    activateTab(tabName, { updateUrl: true, focusPanel: true });
-};
+applySavedTheme();
+initThemeToggle();
+cycleBrandWord();
+initContactForm();

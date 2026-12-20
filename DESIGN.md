@@ -5,6 +5,8 @@ Use it when creating new pages, product sections, screenshots, pitch assets, or 
 
 Primary source of truth: `style.css`
 
+> **2026-12 refresh:** the site moved from one tabbed page to real pages with a shared sticky header (`.siteHeader`, `.siteNav`) and footer (`.siteFooter`), injected by `scripts/sync-layout.mjs`. Color tokens were renamed to semantic names (`--bg`, `--surface`, `--surface-2`, `--line`, `--text`, `--text-strong`, `--muted`, `--accent`, `--accent-ink`, `--accent-soft`, `--accent-line`, `--grid-line`); where this document quotes older token names, read the `:root` and `body.dark-mode` blocks in `style.css` for current values. Font weights stay on standard steps (400/600/700/800): in-between weights made first paint noticeably slower with Windows system fonts.
+
 ## Brand Position
 
 **Name:** Novixel Labs
@@ -122,7 +124,7 @@ font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
 ```
 
-For wider experiences, pages can override `--max`, as `game.html` does with `--max: 1120px`.
+For wider experiences, a page can override `--max` in its own stylesheet.
 
 ### Panel Stack
 
@@ -168,34 +170,11 @@ Light badge border: `rgba(0, 95, 42, .32)`
 
 Dark badge border: `rgba(57,255,136,.3)`
 
-### Tabs
+### Header and navigation
 
-Tabs are pill buttons inside `.tab`.
+The header is sticky with a translucent, blurred background (`--header-bg`). The brand sits left, `.siteNav` pill links in the middle, and a primary **Get a Quote** button plus the theme toggle (`.iconBtn`) on the right. The current page's link gets `aria-current="page"` (from `<body data-section>`), shown as an accent pill. At 920px and below the nav drops to its own row and scrolls sideways with a faded right edge. Edit the markup only in `scripts/sync-layout.mjs`.
 
-```css
-.tablinks {
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--text);
-}
-```
-
-Active light mode:
-
-- Background: `--accent`
-- Border: `--accent`
-- Text: `white`
-- Shadow: `0 5px 16px rgba(0, 95, 42, 0.24)`
-
-Active dark mode:
-
-- Background: `rgba(57, 255, 136, 0.1)`
-- Border: `rgba(57, 255, 136, 0.45)`
-- Text: `--text-dark`
-
-The homepage tabs are a complete ARIA tab interface. Keep one tab at `tabindex="0"`, move between tabs with Left/Right/Home/End, synchronize `aria-selected` and the visible panel, and move focus intentionally when a CTA opens another panel. Supporting-page links are ordinary navigation and must not use tab roles.
+Page heroes (`.hero`, and `.heroIntro` on secondary pages) sit on a faint 44px blueprint grid (`--grid-line`) that fades out toward the edges. Main and secondary pages share the same open layout: breadcrumbs, eyebrow, H1, lead, CTA row; content sections without boxes; one highlighted panel (`.ctaBand` or `.offerCard`) as the closing call to action.
 
 ### Cards
 
@@ -446,7 +425,6 @@ At `860px` and below:
 At `500px` and below:
 
 - Cards and hero panels use `width: calc(100vw - 28px)`
-- Tabs become a three-column grid
 - Hero title uses `1.9rem`
 - Proof rows stack vertically
 
@@ -490,8 +468,12 @@ Since 2026-12-06 the brand direction is local consumer vehicle installs first, c
 ```html
 <div class="panelStack">
     <div class="heroCard heroIntro">
+        <ol class="breadcrumbs" aria-label="Breadcrumb">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Page name</li>
+        </ol>
         <p class="eyebrow">AUTO DIVISION</p>
-        <h2 class="heroTitle">Warm Up Before You Head Out.</h2>
+        <h1 class="heroTitle">Warm Up Before You Head Out.</h1>
         <p class="lead">Short positioning copy goes here.</p>
         <div class="pillRow">
             <span class="pill">2-Way Remote</span>
@@ -499,7 +481,7 @@ Since 2026-12-06 the brand direction is local consumer vehicle installs first, c
             <span class="pill">Evenings &amp; Weekends</span>
         </div>
         <div class="ctaRow">
-            <a class="btn primary" href="/?tab=Contact&amp;intent=tech-support">Get a Remote Start Quote</a>
+            <a class="btn primary" href="/contact/?intent=tech-support">Get a Remote Start Quote</a>
             <a class="btn ghost" href="tel:+12502194276">Call (250) 219-4276</a>
         </div>
     </div>
@@ -511,7 +493,7 @@ Since 2026-12-06 the brand direction is local consumer vehicle installs first, c
         </div>
         <div class="grid3">
             <article class="miniCard">
-                <h3><i class="fas fa-cogs"></i> Card Title</h3>
+                <h3><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-cog"></use></svg> Card Title</h3>
                 <p>Card copy.</p>
             </article>
         </div>
@@ -522,11 +504,11 @@ Since 2026-12-06 the brand direction is local consumer vehicle installs first, c
 ## Implementation Notes
 
 - Keep shared styling in `style.css`.
-- Update the `style.css?v=` cache key on active pages when making visible CSS changes.
+- Update the `style.css?v=` cache key on every page when making visible CSS changes (the header and footer come from `scripts/sync-layout.mjs`; run it after editing).
 - Use `body.dark-mode` overrides for dark-specific styling.
 - Use `body:not(.dark-mode)` only when light mode needs an explicit fix.
 - Keep cards, buttons, inputs, and badges on the existing `12px` radius unless there is a strong reason to change it.
-- Use Font Awesome icons already included by the site when adding icon labels.
+- Use icons from the SVG sprite: `<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-NAME"></use></svg>`. To add one, add its Lucide name to `scripts/build-icons.mjs` and rebuild; the validator fails on a missing icon.
 - Avoid adding new color values unless they become reusable tokens.
 - Keep a visible `:focus-visible` treatment and preserve logical focus order.
 - Disable nonessential transitions and smooth scrolling under `prefers-reduced-motion: reduce`.

@@ -18,7 +18,23 @@ The site leads with the **Auto Division** (Novixel Labs Auto Division): remote s
 
 **Get a Remote Start Quote** is the primary conversion. Calling or texting (250) 219-4276 is the main alternative. Software inquiries and scheduling a call are secondary.
 
-`index.html` is an accessible tab interface: Home, Remote Starts, Accessories, Software, About, and Contact. The retired tab names `Services`, `Projects`, and `Products` resolve as aliases (`RemoteStarts`, `Software`, `Software`), so older links keep working.
+Since the 2026-12 refresh the site is a set of real pages (each with its own title, description, H1 and structured data) instead of one tabbed page:
+
+| Page | Purpose |
+| --- | --- |
+| `/` (`index.html`) | Hub: both divisions, how remote starts work, featured projects |
+| `auto/` | Remote starters, booking and deposit, accessories, service area, FAQ |
+| `software/` | Custom software, process, GlassTracker case study |
+| `projects/` | All projects, with GoToRig (formerly Rig Finder) featured |
+| `about/` | The business, its approach, where and when |
+| `contact/` | Quote and inquiry form (the only page that loads Turnstile) |
+| `game/` | Automation Runner browser game (indexed) |
+| `game/block-breaker/` | Block Breaker browser game (indexed) |
+| `404.html` | Branded not-found page served by GitHub Pages |
+
+Old tab links are forwarded by `script.js` on the home page: `/?tab=RemoteStarts`, `Services` and `#remotestarts` go to `/auto/`, `Accessories` to `/auto/#accessories`, `Software` and `Products` to `/software/`, `Projects`, `About` and `Contact` to their pages, and `?intent=` to `/contact/?intent=`.
+
+The header and footer are shared: edit them in `scripts/sync-layout.mjs` and run `node scripts/sync-layout.mjs` (CI fails if a page is out of sync). Icons are an inline SVG sprite at `assets/icons.svg` (Lucide, ISC license), built by `scripts/build-icons.mjs`; the site no longer loads Font Awesome.
 
 Supporting public pages:
 
@@ -31,11 +47,11 @@ Supporting public pages:
 | `products/ai-starter-kit.html` | Free AI Starter Kit resource |
 | `products/youtube-curator.html` | Software service inquiry page |
 | `privacy.html` | Inquiry privacy and 12-month retention notice |
-| `game.html` | Interactive lab page (noindexed) |
+| `game.html` | Redirect to `/game/` |
 
-`/rigs/` (Rig Finder, a free resource on the Software tab) is not in this repository. It is a separate GitHub Pages project site from the `Novixel/rigs` repository, served under this custom domain, so it is excluded from `sitemap.xml` and listed in `projectSitePaths` in the validator.
+`/rigs/` (Rig Finder, now moving to GoToRig at gotorig.ca) is served by a separate GitHub Pages project site from the `Novixel/rigs` repository under this custom domain, which takes priority over this repo's `rigs/index.html`. That file is a noindexed "Rig Finder is now GoToRig" splash: it goes live automatically once Pages is turned off for `Novixel/rigs`. The path is excluded from `sitemap.xml` and listed in `projectSitePaths` in the validator.
 
-Older URLs remain as tiny noindexed redirect pages that send visitors to the Software tab or another current page. They are excluded from `sitemap.xml`. There is no checkout or download flow.
+Older URLs remain as tiny noindexed redirect pages that send visitors to `/software/` or another current page. They are excluded from `sitemap.xml`. There is no checkout or download flow.
 
 NovaLite's lander (`try.novalite.app`) returned 404 on 2026-12-06, so the site shows NovaLite as offline project proof with no outbound link. Restore links only after the lander is verified live.
 
@@ -53,14 +69,17 @@ The browser sends exactly these JSON keys: `name`, `company`, `email`, `phone`, 
 
 - `help_category` values are a contract with the Worker and stayed unchanged in the 2026-12 redesign: `free-workflow-call`, `workflow-audit`, `ai-system`, `custom-software`, `api-integration`, `tech-support`, `product-question`, `other`. The form relabels them: `tech-support` = remote starter install, `product-question` = remote start question, `other` = other accessory install or something else.
 - Vehicle details and the visible request label are folded into `workflow_description` by `buildIntakePayload` in `script.js`. Don't add new top-level fields without changing and verifying the Worker first.
-- `/?tab=Contact&intent=<value>` preselects an allowed value. Invalid values are ignored.
+- `/contact/?intent=<value>` preselects an allowed value (old `/?tab=Contact&intent=<value>` links are forwarded there). Invalid values are ignored.
 - Any 2xx JSON response counts as success unless it says `success: false` or `ok: false`. On errors the site reads only the response's `stage` field; it never shows server details to visitors.
 
 ## Repository Structure
 
-- `index.html`: primary content and quote form
+- `index.html`, `auto/`, `software/`, `projects/`, `about/`, `contact/`, `game/`: main pages
 - `style.css`: shared responsive visual system (dark and light themes)
-- `script.js`: theme, accessible tabs, tab aliases, intent handling, form modes, and submission
+- `script.js`: theme, legacy tab redirects, intent handling, form modes, and submission
+- `scripts/sync-layout.mjs`: shared header and footer; `scripts/build-icons.mjs`: icon sprite
+- `game/game.js`, `game/game.css`: Automation Runner (the CSS is shared by both game pages); `game/block-breaker/blocks.js`: Block Breaker
+- `Docs/seasonal/`: page sections parked out of season (the home "What do you need?" block, for after winter)
 - `images/remote-start/`: remote start ad and social preview image
 - `DESIGN.md`: visual and copy reference
 - `Docs/agent/`: read-first engineering and project guidance

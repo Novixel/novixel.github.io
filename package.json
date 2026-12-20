@@ -5,8 +5,9 @@
   "description": "Static public website for Novixel Labs",
   "type": "module",
   "scripts": {
-    "check": "npm run check:js && npm run check:site",
-    "check:js": "node --check script.js",
+    "check": "npm run check:js && npm run check:layout && npm run check:site",
+    "check:js": "node --check script.js && node --check game/game.js && node --check game/block-breaker/blocks.js",
+    "check:layout": "node scripts/sync-layout.mjs --check",
     "check:site": "node scripts/validate-site.mjs"
   }
 }

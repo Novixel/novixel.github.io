@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`novixel.ca` is the public website for **Novixel Labs**, a founder-run business based in Dawson Creek, BC. Since the 2026-12-06 direction change it leads with its **Auto Division** ("Novixel Labs Auto Division"): remote starter installs first, then other vehicle accessories. Custom software remains a quieter secondary offer on the Software tab and project pages. Its job is to help a local customer understand the offer and price, and request a quote with minimal friction.
+`novixel.ca` is the public website for **Novixel Labs**, a founder-run business based in Dawson Creek, BC. Since the 2026-12-06 direction change it leads with its **Auto Division** ("Novixel Labs Auto Division"): remote starter installs first, then other vehicle accessories. Custom software remains a quieter secondary offer on the `/software/` and project pages. Its job is to help a local customer understand the offer and price, and request a quote with minimal friction.
 
 Name consistency: the business name cannot change, so the site, structured data, and the single Google Business Profile all use exactly "Novixel Labs" with phone (250) 219-4276. "Auto Division" is a descriptor on the site and social profiles, never part of the Google Business Profile name. Never create separate Google profiles per division (computer, automotive, software).
 
@@ -12,7 +12,7 @@ The website must describe what Novixel Labs can support honestly. Personal biogr
 
 The primary conversion is a quote request through **Get a Remote Start Quote**. Calling or texting `(250) 219-4276` is the main alternative. Software inquiries and scheduling a call are secondary paths. Product purchases, checkout fulfillment, behavioral analytics, and newsletter collection are not active website outcomes.
 
-The public contact identity is `Novixel@novixel.ca` and `(250) 219-4276`. Every NovaLite link from this website must use the dedicated lander at `https://try.novalite.app`. As of 2026-12-06 every NovaLite domain returned `404 Application not found`, so the site carries no live NovaLite links: the project is shown as offline proof and the retired NovaLite routes (`bots.html`, `novatrade.html`, `tradingbots.html`) redirect to the Software tab. Restore links only after the lander is verified live.
+The public contact identity is `Novixel@novixel.ca` and `(250) 219-4276`. Every NovaLite link from this website must use the dedicated lander at `https://try.novalite.app`. As of 2026-12-06 every NovaLite domain returned `404 Application not found`, so the site carries no live NovaLite links: the project is shown as offline proof and the retired NovaLite routes (`bots.html`, `novatrade.html`, `tradingbots.html`) redirect to `/software/`. Restore links only after the lander is verified live.
 
 ## Current Offer (owner-confirmed 2026-12-06)
 
@@ -31,7 +31,7 @@ The public contact identity is `Novixel@novixel.ca` and `(250) 219-4276`. Every 
 
 ## Product Direction
 
-Lead with the remote start offer, its price, and the service area. The home, remote starts, accessories, about, and contact content should make the price, constraints, and next step obvious. The Software tab and project pages demonstrate capability but must not compete with the quote funnel or imply a supported storefront.
+Lead with the remote start offer, its price, and the service area. The home, `/auto/` (remote starts and accessories), about, and contact pages should make the price, constraints, and next step obvious. The `/software/` and project pages demonstrate capability but must not compete with the quote funnel or imply a supported storefront.
 
 Keep these distinctions explicit:
 
@@ -46,15 +46,15 @@ Do not restore Stripe links, paid download fulfillment, public commerce metadata
 
 The visual identity is a practical dark lab-inspired system with a usable light theme. Preserve the established brand tokens and components in `style.css`, while keeping content readable and controls reachable across narrow, intermediate, and wide layouts.
 
-The homepage tabs are an actual ARIA tab interface. They must support click, touch, Tab, Left/Right arrows, Home, and End; expose one active tab in the tab order; synchronize the visible panel and URL; and move focus intentionally when a page CTA opens a panel. Ordinary links on supporting pages are navigation, not tabs.
+Since the 2026-12 refresh the site uses real pages (`/`, `/auto/`, `/software/`, `/projects/`, `/about/`, `/contact/`, `/game/`) with one shared header and footer kept in sync by `scripts/sync-layout.mjs`. The active nav link comes from `<body data-section>`. There is no tab interface any more; old tab links are forwarded (see Public Contracts).
 
 Respect reduced-motion preferences, enlarged text, keyboard navigation, visible focus, and small screens. The core contact path must still expose email and scheduling alternatives when JavaScript or Turnstile cannot run.
 
 ## Public Contracts
 
-- `GET /?tab=Contact&intent=<value>` opens Contact and selects only an allowlisted intent.
+- `GET /contact/?intent=<value>` selects only an allowlisted intent. Old `/?tab=Contact&intent=<value>` and `/?intent=<value>` links are forwarded there by `script.js`.
 - Allowed intent values are `free-workflow-call`, `workflow-audit`, `ai-system`, `custom-software`, `api-integration`, `tech-support`, `product-question`, and `other`. They are shared with the external intake Worker, so they did not change in the 2026-12 redesign; instead the form relabels them (`tech-support` = remote starter install, `product-question` = remote start question or compatibility check, `other` = other accessory install or something else).
-- Homepage tabs are `Home`, `RemoteStarts`, `Accessories`, `Software`, `About`, and `Contact`. The retired tab names `Services`, `Projects`, and `Products` are aliases (to `RemoteStarts`, `Software`, `Software`) so older links keep working.
+- Old homepage tab links keep working: `?tab=` or `#` with `Home` stays on `/`; `RemoteStarts` and `Services` go to `/auto/`; `Accessories` to `/auto/#accessories`; `Software` and `Products` to `/software/`; `Projects`, `About` and `Contact` to their pages. Names are case-insensitive. Keep this map in `script.js` (`NOVIXEL_LEGACY_TABS`) while old links are in circulation.
 - The browser still sends only the original intake field set. Vehicle details and the visible request label are folded into `workflow_description` by `buildIntakePayload` in `script.js`; do not add new top-level intake fields without first changing and verifying the Worker.
 - `POST /api/send-email` is the same-origin inquiry boundary. The browser sends bounded form data and a Turnstile token; validation and persistence occur outside this repository.
 - Public copy promises a 12-month retention period for inquiries that do not become client relationships and directs access or deletion requests to the public email address.
