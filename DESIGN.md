@@ -457,7 +457,7 @@ Preferred phrases:
 - Starting at $700 installed (always with: range varies; compatibility and final price confirmed before booking)
 - 2-way remote start, gas + diesel, automatics only
 - Evenings & weekends
-- Dawson Creek, Fort St. John, Chetwynd & surrounding areas
+- Dawson Creek, Fort St. John, Chetwynd, Grande Prairie & surrounding areas
 - Get a Remote Start Quote
 - Custom software for local businesses (secondary)
 

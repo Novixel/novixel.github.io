@@ -19,7 +19,7 @@ Public copy must not imply a staff size or disclose founder, family, revenue, cu
 - Primary CTA: **Get a Remote Start Quote**, opening the quote form. Main alternative: call or text `(250) 219-4276`.
 - Remote start: starting at $700 installed; gas and diesel; automatics only; up to 3,000 ft range with the "varies by vehicle and surroundings" disclaimer; compatibility and final price confirmed before booking.
 - $300 deposit to book, applied to the total, by Interac e-Transfer, one reschedule with 48 hours' notice, non-refundable on cancellation or no-show, refunded if Novixel can't complete the install.
-- Service area: Dawson Creek, Fort St. John, Chetwynd, and surrounding areas, on evenings and weekends.
+- Service area: Dawson Creek, Fort St. John, Chetwynd, Grande Prairie, and surrounding areas, on evenings and weekends.
 - Public email: `Novixel@novixel.ca`.
 - No Stripe links, storefront, paid downloads, GTM, analytics, or newsletter collection. NovaLite is offline: don't link `try.novalite.app` until it's verified live.
 

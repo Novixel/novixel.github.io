@@ -19,7 +19,7 @@ The public contact identity is `Novixel@novixel.ca` and `(250) 219-4276`. Every 
 - iDataStart 2-way remote start, starting at $700 installed; gas and diesel; automatic transmissions only; up to 3,000 ft range with the disclaimer that range varies and compatibility and final price are confirmed before booking.
 - Installs on evenings and weekends only.
 - A $300 deposit books each install after compatibility, price, and time are confirmed. It is applied to the install total, paid by Interac e-Transfer, non-refundable on customer cancellation or no-show, carried over for one reschedule with at least 48 hours' notice, and refunded if Novixel cannot complete the install. Payment is requested privately; the site carries no payment links (Stripe links remain retired unless a new decision is made).
-- Service area: mobile around Dawson Creek, Fort St. John, Chetwynd, and surrounding areas; shop space in Dawson Creek; or at the customer's own shop.
+- Service area: mobile around Dawson Creek, Fort St. John, Chetwynd, Grande Prairie (AB), and surrounding areas; shop space in Dawson Creek; or at the customer's own shop.
 - Vehicle accessories (dash cams, cameras, lighting, power, trailer wiring, and similar).
 - Out of scope: oilfield, fleet communications, two-way radio, rig phone, and cell booster services. Do not advertise them.
 
