@@ -63,7 +63,7 @@ Respect reduced-motion preferences, enlarged text, keyboard navigation, visible 
 
 This repository contains the static HTML, CSS, JavaScript, metadata, route compatibility pages, documentation, and dependency-free validation used by GitHub Pages.
 
-`/rigs/` is this repository's "Rig Finder is now GoToRig" page (`rigs/`). It links to https://gotorig.ca, offers a one-tap move of the old app's saved sites to GoToRig (`rigs/move.js`), and `rigs/sw.js` retires the old app's offline worker on phones that still have it. GoToRig itself is the separate `Novixel/rigs` repository, hosted on Railway; GitHub Pages for that repository is switched off (2026-12-22), so it no longer serves `/rigs/`.
+`/rigs/` is retired (2026-12-22): every GoToRig link on this site goes straight to https://gotorig.ca. GoToRig itself is the separate `Novixel/rigs` repository, hosted on Railway.
 
 The following concerns are external and must be inspected at their own source of truth before making operational claims:
 

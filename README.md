@@ -49,7 +49,7 @@ Supporting public pages:
 | `privacy.html` | Inquiry privacy and 12-month retention notice |
 | `game.html` | Redirect to `/game/` |
 
-`/rigs/` (Rig Finder, now moving to GoToRig at gotorig.ca) is served by a separate GitHub Pages project site from the `Novixel/rigs` repository under this custom domain, which takes priority over this repo's `rigs/index.html`. That file is a noindexed "Rig Finder is now GoToRig" splash: it goes live automatically once Pages is turned off for `Novixel/rigs`. The path is excluded from `sitemap.xml` and listed in `projectSitePaths` in the validator.
+GoToRig (formerly Rig Finder at `/rigs/`) lives at https://gotorig.ca, its own site on Railway from the `Novixel/rigs` repository. `/rigs/` is retired: this site links straight to gotorig.ca.
 
 Older URLs remain as tiny noindexed redirect pages that send visitors to `/software/` or another current page. They are excluded from `sitemap.xml`. There is no checkout or download flow.
 

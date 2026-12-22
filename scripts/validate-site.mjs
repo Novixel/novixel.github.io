@@ -36,8 +36,6 @@ const compatibilityPages = new Set([
     "novatrade.html",
     "Novixel.html",
     "products.html",
-    // Splash for the old Rig Finder. Hidden while the Novixel/rigs Pages project site serves /rigs/.
-    "rigs/index.html",
     "products/ai-assistant-course.html",
     "products/ai-fundamentals.html",
     "products/course-bundle.html",
@@ -65,8 +63,8 @@ const prohibitedPaths = [
     "products/products-data.js",
 ];
 const allowedDynamicPaths = new Set(["/api/send-email"]);
-// Served by separate GitHub Pages project repositories under this custom domain, not by this repo.
-const projectSitePaths = new Set(["/rigs/"]);
+// Served by separate GitHub Pages project repositories under this custom domain, not by this repo (none now).
+const projectSitePaths = new Set([]);
 const requiredIntents = [
     "free-workflow-call",
     "workflow-audit",
